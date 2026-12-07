@@ -504,7 +504,7 @@ td:focus {
 
     width: auto;
     max-width: min(90%, 500px);
-    height: auto;
+    height: 300px;
 
     margin: 30px auto 15px;
 
