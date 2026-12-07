@@ -1,40 +1,333 @@
+/* ========================================
+   1. COULEUR VARIABLES
+======================================== */
+
+:root {
+    --primary: #2563EB;
+    --primary-dark: #1D4ED8;
+    --secondary: #06B6D4;
+
+    --background: #F1F5F9;
+    --surface: #FFFFFF;
+    --surface-hover: #EFF6FF;
+
+    --text-primary: #0F172A;
+    --text-secondary: #64748B;
+    --text-light: #FFFFFF;
+
+    --border: #E2E8F0;
+    --success: #16A34A;
+    --danger: #DC2626;
+
+    --nav-background: #0F172A;
+    --nav-text: #F8FAFC;
+
+    --shadow: 0 4px 15px rgba(15, 23, 42, 0.07);
+    --shadow-hover: 0 8px 25px rgba(15, 23, 42, 0.12);
+
+    --radius: 12px;
+    --transition: 0.25s ease;
+}
+
+/* ========================================
+   OL RELATABLE LOL
+======================================== */
+
+ol {
+    list-style: none;
+    counter-reset: custom-counter;
+
+    width: fit-content;
+    max-width: 90%;
+    margin: 25px auto;
+    padding: 0;
+
+    text-align: left;
+}
+
+ol li {
+    counter-increment: custom-counter;
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 12px 18px;
+    margin-bottom: 10px;
+
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    color: var(--text-primary);
+
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+ol li::before {
+    content: counter(custom-counter);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 30px;
+    height: 30px;
+
+    background-color: var(--primary);
+    color: white;
+
+    border-radius: 50%;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+ol li:hover {
+    transform: translateX(5px);
+    background-color: var(--surface-hover);
+    box-shadow: var(--shadow-hover);
+}
+
+
+/* ========================================
+   2. GLOBAL STYLES
+======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+
+    background-color: var(--background);
+    color: var(--text-primary);
+
+    line-height: 1.6;
+}
+
+
+/* ========================================
+   3. NAVIGATION
+======================================== */
+
+nav {
+    background-color: var(--nav-background);
+    box-shadow: var(--shadow);
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+nav ul li a {
+    display: block;
+    padding: 18px 24px;
+
+    color: var(--nav-text);
+    text-decoration: none;
+    font-weight: 600;
+
+    transition: var(--transition);
+}
+
+nav ul li a:hover {
+    background-color: var(--primary);
+    color: white;
+}
+
+
+/* ========================================
+   4. TABLEAU
+======================================== */
+
 table {
     border-collapse: collapse;
-    font-family: Arial;
+    font-family: Arial, sans-serif;
+
+    margin: 25px auto;
+    background-color: var(--surface);
+
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
 }
 
 th, td {
-    border: 1px solid #ccc;
+    border: 1px solid var(--border);
     width: 120px;
-    height: 30px;
-    padding: 5px;
+    height: 40px;
+    padding: 10px;
 }
 
 th {
-    background: #eee;
-    text-align: center;
+    background-color: var(--nav-background);
+    color: var(--text-light);
+    font-weight: 600;
 }
 
 td {
-    background: white;
+    background-color: var(--surface);
+    transition: var(--transition);
+}
+
+td:hover {
+    background-color: var(--surface-hover);
 }
 
 td:focus {
-    outline: 2px solid #217346;
+    outline: 2px solid var(--primary);
+    outline-offset: -2px;
+    background-color: var(--surface-hover);
 }
 
+
+/* ========================================
+   5. SERVICES ET TARIFS
+======================================== */
+
+.services-list,
+.tarifs-list {
+    list-style: none;
+
+    width: 260px;
+    margin: 20px auto;
+    padding: 15px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+
+    transition: var(--transition);
+}
+
+.services-list:hover,
+.tarifs-list:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+}
+
+.services-list li,
+.tarifs-list li {
+    list-style: none;
+    width: 100%;
+    padding: 8px;
+
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border);
+}
+
+.services-list li:last-child,
+.tarifs-list li:last-child {
+    border-bottom: none;
+}
+
+
+/* ========================================
+   6. TICKED
+======================================== */
+
 .ticked {
-    color: black;
+    color: var(--success);
     text-align: center;
     font-weight: bold;
     font-size: 20px;
-    font-family: Arial;
+    font-family: Arial, sans-serif;
 }
 
-img {
+
+/* ========================================
+   7. IMAGES
+======================================== */
+
+.kylian {
     display: block;
-    margin-left: auto;
-    margin-right: auto;
+
+    margin: 20px auto;
     margin-bottom: 10px;
+
+    max-width: 100%;
+    height: auto;
+
     border-radius: 20px;
+    box-shadow: var(--shadow);
+
+    transition: var(--transition);
+}
+
+.kylian:hover {
+    transform: scale(1.02);
+    box-shadow: var(--shadow-hover);
+}
+
+
+/* ========================================
+   8. LINKS
+======================================== */
+
+a {
+    color: var(--primary);
+    transition: var(--transition);
+}
+
+a:hover {
+    color: var(--primary-dark);
+}
+
+
+/* ========================================
+   9. RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 600px) {
+
+    nav ul {
+        flex-direction: column;
+    }
+
+    nav ul li {
+        width: 100%;
+    }
+
+    nav ul li a {
+        padding: 14px;
+    }
+
+    table {
+        max-width: 100%;
+        font-size: 13px;
+    }
+
+    th, td {
+        width: auto;
+        padding: 6px;
+    }
+
+    .services-list,
+    .tarifs-list {
+        width: 90%;
+        max-width: 300px;
+    }
 }
