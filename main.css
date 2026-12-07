@@ -1,46 +1,251 @@
-/* ========================================
-   1. COULEUR VARIABLES
-======================================== */
+/* =========================================================
+   01. DESIGN SYSTEM — COLORS, VARIABLES & THEME
+========================================================= */
 
 :root {
-    --primary: #2563EB;
-    --primary-dark: #1D4ED8;
-    --secondary: #06B6D4;
+    color-scheme: light;
 
-    --background: #F1F5F9;
+    /* Brand colors */
+    --primary: #3867FF;
+    --primary-dark: #2451E6;
+    --primary-light: #E9EEFF;
+    --secondary: #00C2D8;
+    --accent: #8B5CF6;
+
+    /* Backgrounds */
+    --background: #F4F7FC;
     --surface: #FFFFFF;
-    --surface-hover: #EFF6FF;
+    --surface-alt: #F8FAFF;
+    --surface-hover: #EEF3FF;
 
-    --text-primary: #0F172A;
-    --text-secondary: #64748B;
+    /* Text */
+    --text-primary: #101828;
+    --text-secondary: #667085;
+    --text-muted: #98A2B3;
     --text-light: #FFFFFF;
 
-    --border: #E2E8F0;
-    --success: #16A34A;
-    --danger: #DC2626;
+    /* Navigation */
+    --nav-background: #101A35;
+    --nav-text: #F8FAFF;
 
-    --nav-background: #0F172A;
-    --nav-text: #F8FAFC;
+    /* Status colors */
+    --success: #12B76A;
+    --success-bg: #E8F9F0;
+    --danger: #F04438;
+    --danger-bg: #FEECEB;
+    --warning: #F79009;
+    --warning-bg: #FFF4E5;
 
-    --shadow: 0 4px 15px rgba(15, 23, 42, 0.07);
-    --shadow-hover: 0 8px 25px rgba(15, 23, 42, 0.12);
+    /* Borders */
+    --border: #E4EAF3;
+    --border-strong: #D0D9E8;
 
-    --radius: 12px;
+    /* Shadows */
+    --shadow-sm: 0 2px 8px rgba(16, 24, 40, 0.04);
+    --shadow: 0 8px 25px rgba(16, 24, 40, 0.07);
+    --shadow-lg: 0 18px 45px rgba(16, 24, 40, 0.10);
+    --shadow-blue: 0 10px 25px rgba(56, 103, 255, 0.20);
+
+    /* Rounded corners */
+    --radius-sm: 8px;
+    --radius: 14px;
+    --radius-lg: 20px;
+    --radius-xl: 28px;
+
+    /* Animations */
     --transition: 0.25s ease;
+    --transition-slow: 0.4s ease;
+
+    /* Layout */
+    --content-width: 1200px;
 }
 
-/* ========================================
-   OL RELATABLE LOL
-======================================== */
+
+/* =========================================================
+   02. RESET & GLOBAL STYLES
+========================================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text-primary);
+
+    line-height: 1.7;
+    text-align: center;
+
+    min-height: 100vh;
+    overflow-x: hidden;
+
+    -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+    background: var(--primary);
+    color: white;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+a:hover {
+    color: var(--primary-dark);
+}
+
+
+/* =========================================================
+   03. NAVIGATION BAR
+========================================================= */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    background: rgba(16, 26, 53, 0.96);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 5px 25px rgba(16, 24, 40, 0.15);
+}
+
+nav ul {
+    list-style: none;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    max-width: var(--content-width);
+    margin: auto;
+    padding: 8px 20px;
+}
+
+nav ul li {
+    display: block;
+}
+
+nav ul li a {
+    position: relative;
+    display: block;
+
+    padding: 13px 22px;
+
+    color: var(--nav-text);
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.2px;
+
+    border-radius: var(--radius-sm);
+
+    transition: var(--transition);
+}
+
+nav ul li a::after {
+    content: "";
+    position: absolute;
+
+    left: 22px;
+    right: 22px;
+    bottom: 7px;
+
+    height: 2px;
+    border-radius: 10px;
+
+    background: var(--secondary);
+
+    transform: scaleX(0);
+    transition: var(--transition);
+}
+
+nav ul li a:hover {
+    color: white;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+nav ul li a:hover::after {
+    transform: scaleX(1);
+}
+
+
+/* =========================================================
+   04. HEADINGS & TEXT
+========================================================= */
+
+h1, h2, h3, h4 {
+    color: var(--text-primary);
+    line-height: 1.25;
+    font-weight: 750;
+    letter-spacing: -0.7px;
+
+    margin-bottom: 18px;
+}
+
+h1 {
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+}
+
+h2 {
+    font-size: clamp(1.7rem, 3vw, 2.5rem);
+}
+
+h3 {
+    font-size: 1.35rem;
+}
+
+p {
+    color: var(--text-secondary);
+    margin-bottom: 15px;
+}
+
+
+/* =========================================================
+   05. ORDERED LISTS — CUSTOM NUMBERED DESIGN
+========================================================= */
 
 ol {
     list-style: none;
     counter-reset: custom-counter;
 
-    width: fit-content;
-    max-width: 90%;
-    margin: 25px auto;
-    padding: 0;
+    width: min(550px, 92%);
+    margin: 35px auto;
+    padding: 5px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 
     text-align: left;
 }
@@ -50,193 +255,117 @@ ol li {
 
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 16px;
 
-    padding: 12px 18px;
-    margin-bottom: 10px;
+    position: relative;
 
-    background-color: var(--surface);
+    padding: 16px 20px;
+
+    background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: var(--radius);
 
     color: var(--text-primary);
+    font-weight: 500;
 
-    box-shadow: var(--shadow);
+    box-shadow: var(--shadow-sm);
+
     transition: var(--transition);
 }
 
 ol li::before {
-    content: counter(custom-counter);
+    content: counter(custom-counter, decimal-leading-zero);
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: grid;
+    place-items: center;
 
-    min-width: 30px;
-    height: 30px;
+    flex-shrink: 0;
 
-    background-color: var(--primary);
+    width: 42px;
+    height: 42px;
+
+    border-radius: 12px;
+
+    background: linear-gradient(
+        135deg,
+        var(--primary),
+        var(--accent)
+    );
+
     color: white;
-
-    border-radius: 50%;
-    font-weight: bold;
     font-size: 14px;
+    font-weight: 800;
+
+    box-shadow: var(--shadow-blue);
 }
 
 ol li:hover {
-    transform: translateX(5px);
-    background-color: var(--surface-hover);
-    box-shadow: var(--shadow-hover);
-}
-
-
-/* ========================================
-   2. GLOBAL STYLES
-======================================== */
-
-* {
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-    text-align: center;
-
-    background-color: var(--background);
-    color: var(--text-primary);
-
-    line-height: 1.6;
-}
-
-
-/* ========================================
-   3. NAVIGATION
-======================================== */
-
-nav {
-    background-color: var(--nav-background);
+    transform: translateX(7px);
+    border-color: var(--primary);
     box-shadow: var(--shadow);
+    background: var(--surface-hover);
 }
 
-nav ul {
+
+/* =========================================================
+   06. UNORDERED LISTS
+========================================================= */
+
+ul:not(nav ul):not(.services-list):not(.tarifs-list) {
     list-style: none;
-    margin: 0;
-    padding: 0;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
 }
 
-nav ul li a {
-    display: block;
-    padding: 18px 24px;
-
-    color: var(--nav-text);
-    text-decoration: none;
-    font-weight: 600;
-
-    transition: var(--transition);
-}
-
-nav ul li a:hover {
-    background-color: var(--primary);
-    color: white;
+ul:not(nav ul):not(.services-list):not(.tarifs-list) li {
+    position: relative;
 }
 
 
-/* ========================================
-   4. TABLEAU
-======================================== */
-
-table {
-    border-collapse: collapse;
-    font-family: Arial, sans-serif;
-
-    margin: 25px auto;
-    background-color: var(--surface);
-
-    border-radius: var(--radius);
-    overflow: hidden;
-    box-shadow: var(--shadow);
-}
-
-th, td {
-    border: 1px solid var(--border);
-    width: 120px;
-    height: 40px;
-    padding: 10px;
-}
-
-th {
-    background-color: var(--nav-background);
-    color: var(--text-light);
-    font-weight: 600;
-}
-
-td {
-    background-color: var(--surface);
-    transition: var(--transition);
-}
-
-td:hover {
-    background-color: var(--surface-hover);
-}
-
-td:focus {
-    outline: 2px solid var(--primary);
-    outline-offset: -2px;
-    background-color: var(--surface-hover);
-}
-
-
-/* ========================================
-   5. SERVICES ET TARIFS
-======================================== */
+/* =========================================================
+   07. SERVICES & PRICING CARDS
+========================================================= */
 
 .services-list,
 .tarifs-list {
     list-style: none;
 
-    width: 260px;
-    margin: 20px auto;
-    padding: 15px;
+    width: min(320px, 90%);
+    margin: 25px auto;
+    padding: 12px;
 
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 8px;
+    gap: 5px;
 
-    background-color: var(--surface);
+    background: var(--surface);
+
     border: 1px solid var(--border);
-    border-radius: var(--radius);
+    border-radius: var(--radius-lg);
 
     box-shadow: var(--shadow);
 
-    transition: var(--transition);
+    transition: var(--transition-slow);
 }
 
 .services-list:hover,
 .tarifs-list:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-hover);
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+    border-color: rgba(56, 103, 255, 0.35);
 }
 
 .services-list li,
 .tarifs-list li {
     list-style: none;
+
     width: 100%;
-    padding: 8px;
+    padding: 12px 14px;
 
     color: var(--text-secondary);
+    font-weight: 500;
+
     border-bottom: 1px solid var(--border);
+
+    transition: var(--transition);
 }
 
 .services-list li:last-child,
@@ -244,90 +373,334 @@ td:focus {
     border-bottom: none;
 }
 
-
-/* ========================================
-   6. TICKED
-======================================== */
-
-.ticked {
-    color: var(--success);
-    text-align: center;
-    font-weight: bold;
-    font-size: 20px;
-    font-family: Arial, sans-serif;
+.services-list li:hover,
+.tarifs-list li:hover {
+    color: var(--primary);
+    background: var(--surface-hover);
+    border-radius: var(--radius-sm);
 }
 
 
-/* ========================================
-   7. IMAGES
-======================================== */
+/* =========================================================
+   08. SERVICES & PRICING LINKS
+========================================================= */
+
+.services-link,
+.tarifs-link {
+    color: inherit;
+    text-decoration: none;
+
+    display: block;
+
+    transition: var(--transition);
+}
+
+.services-link:hover,
+.tarifs-link:hover {
+    color: var(--primary);
+}
+
+
+/* =========================================================
+   09. TABLE DESIGN
+========================================================= */
+
+table {
+    border-collapse: separate;
+    border-spacing: 0;
+
+    width: max-content;
+    max-width: 95%;
+
+    margin: 35px auto;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+
+    overflow: hidden;
+
+    box-shadow: var(--shadow);
+}
+
+th,
+td {
+    width: 120px;
+    min-width: 90px;
+    height: 48px;
+
+    padding: 12px 14px;
+
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+th:last-child,
+td:last-child {
+    border-right: none;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+th {
+    background: var(--nav-background);
+    color: white;
+
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+}
+
+td {
+    background: var(--surface);
+    color: var(--text-secondary);
+
+    transition: background var(--transition);
+}
+
+tr:nth-child(even) td {
+    background: var(--surface-alt);
+}
+
+td:hover {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+}
+
+td:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: -3px;
+
+    background: var(--primary-light);
+    color: var(--text-primary);
+}
+
+
+/* =========================================================
+   10. TICKED ITEMS
+========================================================= */
+
+.ticked {
+    color: var(--success);
+
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 800;
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   11. IMAGES
+========================================================= */
 
 .kylian {
     display: block;
 
-    margin: 20px auto;
-    margin-bottom: 10px;
-
-    max-width: 100%;
+    width: auto;
+    max-width: min(90%, 500px);
     height: auto;
 
-    border-radius: 20px;
-    box-shadow: var(--shadow);
+    margin: 30px auto 15px;
 
-    transition: var(--transition);
+    border: 4px solid white;
+    border-radius: var(--radius-xl);
+
+    box-shadow: var(--shadow-lg);
+
+    transition: var(--transition-slow);
 }
 
 .kylian:hover {
-    transform: scale(1.02);
-    box-shadow: var(--shadow-hover);
+    transform: scale(1.025) rotate(-0.5deg);
+    box-shadow: var(--shadow-blue);
 }
 
 
-/* ========================================
-   8. LINKS
-======================================== */
+/* =========================================================
+   12. BUTTONS
+========================================================= */
 
-a {
-    color: var(--primary);
+button {
+    cursor: pointer;
+
+    padding: 13px 25px;
+
+    background: linear-gradient(
+        135deg,
+        var(--primary),
+        var(--primary-dark)
+    );
+
+    color: white;
+
+    border: none;
+    border-radius: var(--radius-sm);
+
+    font-weight: 700;
+
+    box-shadow: var(--shadow-blue);
+
     transition: var(--transition);
 }
 
-a:hover {
-    color: var(--primary-dark);
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(56, 103, 255, 0.3);
+}
+
+button:active {
+    transform: translateY(0);
 }
 
 
-/* ========================================
-   9. RESPONSIVE DESIGN
-======================================== */
+/* =========================================================
+   13. INPUTS & FORM ELEMENTS
+========================================================= */
 
-@media (max-width: 600px) {
+input,
+textarea,
+select {
+    width: 100%;
+    max-width: 450px;
+
+    padding: 13px 15px;
+
+    color: var(--text-primary);
+    background: var(--surface);
+
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+
+    outline: none;
+
+    transition: var(--transition);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--primary);
+
+    box-shadow: 0 0 0 4px rgba(56, 103, 255, 0.12);
+}
+
+
+/* =========================================================
+   14. ACCESSIBILITY
+========================================================= */
+
+:focus-visible {
+    outline: 3px solid var(--secondary);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* =========================================================
+   15. RESPONSIVE DESIGN
+========================================================= */
+
+@media (max-width: 768px) {
 
     nav ul {
-        flex-direction: column;
-    }
-
-    nav ul li {
-        width: 100%;
+        padding: 8px;
     }
 
     nav ul li a {
-        padding: 14px;
-    }
-
-    table {
-        max-width: 100%;
+        padding: 12px 15px;
         font-size: 13px;
     }
 
-    th, td {
+    ol {
+        width: 94%;
+    }
+
+    ol li {
+        padding: 13px;
+        gap: 12px;
+    }
+
+    table {
+        width: 95%;
+        max-width: 95%;
+        font-size: 12px;
+    }
+
+    th,
+    td {
+        min-width: 65px;
         width: auto;
-        padding: 6px;
+        padding: 8px 5px;
     }
 
     .services-list,
     .tarifs-list {
         width: 90%;
-        max-width: 300px;
+        max-width: 350px;
     }
+}
+
+@media (max-width: 480px) {
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    h2 {
+        font-size: 1.6rem;
+    }
+
+    nav ul {
+        gap: 2px;
+    }
+
+    nav ul li a {
+        padding: 10px;
+    }
+
+    ol li::before {
+        width: 36px;
+        height: 36px;
+    }
+
+    .kylian {
+        border-radius: var(--radius);
+    }
+}
+
+
+/* =========================================================
+   16. SCROLLBAR
+========================================================= */
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #B8C5DA;
+    border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
 }
