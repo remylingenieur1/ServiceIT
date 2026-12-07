@@ -1,0 +1,32 @@
+table {
+    border-collapse: collapse;
+    font-family: Arial;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    width: 120px;
+    height: 30px;
+    padding: 5px;
+}
+
+th {
+    background: #eee;
+    text-align: center;
+}
+
+td {
+    background: white;
+}
+
+td:focus {
+    outline: 2px solid #217346;
+}
+
+.ticked {
+    color: black;
+    text-align: center;
+    font-weight: bold;
+    font-size: 20px;
+    font-family: Arial;
+}
