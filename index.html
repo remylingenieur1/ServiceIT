@@ -1,65 +1,272 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="ServicInfo : assistance informatique, réparation, installation de logiciels et programmation à des tarifs accessibles.">
+
+    <title>ServicInfo - Accueil</title>
     <link rel="stylesheet" href="main.css">
-    <title>ServicInfo - Home</title>
 </head>
+
 <body>
+
+    <!-- HEADER -->
     <header>
         <nav>
             <ul>
-                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html" aria-current="page">Accueil</a></li>
                 <li><a href="services.html">Services</a></li>
                 <li><a href="contact.html">Contact</a></li>
                 <li><a href="collaborateurs.html">Collaborateurs</a></li>
             </ul>
         </nav>
     </header>
-    <h1>Bienvenue sur ServicInfo</h1>
-    <section>
-        <h2>Description</h2>
-        <p>Un problème informatique ? Marre de payer des tarifs exorbitants ? Je suis la pour vous aider. Je m'appelle Rémy Perrouelle, et je suis un étudiant en 1ère année d'école de culture générale. Je suis un passionné de l'informatique et j'aime aider les gens avec leurs ordinateurs, ou leurs autres divers appareils informatiques.</p>
-    </section>
-    <section>
-        <h2>Services</h2>
-        <a href="services.html" class="services-link">    
-            <ul class="services-list">
-                <li>Réparation d'ordinateurs</li>
-                <li>Installation de logiciels</li>
-                <li>Assistance à distance</li>
-                <li>Création de logiciels</li>
-                <li>Conseils en informatique</li>
-                <li>Cours de programmation</li>
-                <li>Etc...</li>
-            </ul>
-        </a>
-    </section>
-    <section>
-        <h2>Tarifs</h2>
-        <p>Etant donné mon statut d'étudiant, je propose des tarifs très peu élevés pour mes services.</p>
-        <a href="services.html" class="tarifs-link">
-            <ul class="tarifs-list">
-                <li>Réparation d'ordinateurs* : 20€</li>
-                <li>Installation de logiciels* : 10€</li>
-                <li>Assistance à distance : 5€</li>
-                <li>Création de logiciels* : 30€</li>
-                <li>Conseil en informatique : Gratuits, je suis toujours ravi de vous aider !</li>
-                <li>Cours de programmation : 25€</li>
-            </ul>
-        </a>
-        <p>*Le prix peut varier selon la complexité de la tâche.</p>
-        <p>Les reste des tarifs et des services sont sur <a href="services.html">la page des services</a>.</p>
-    </section>
-    <section>
-        <h2>Que se passe-t-il si en cas de casse ?</h2>
-        <p>Rassurez-vous, il n'y aura pas de casse. Je ne suis pas un professionnel de l'informatique, par conséquent, je procède dans cet ordre :</p>
-        <ol>
-            <li>J'dentifie le problème.</li>
-            <li>Si je peux résoudre le problème sans risque, je le fais.</li>
-            <li>Si je ne peux pas résoudre le problème ou si le risque est trop élevé, je vous propose de consulter un professionnel.</li>
-        </ol>
-    </section>
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero">
+            <div class="hero-content">
+                <span class="hero-tag">Votre informatique, notre passion</span>
+
+                <h1>Bienvenue chez <span>ServicInfo</span></h1>
+
+                <p class="hero-description">
+                    Des solutions informatiques accessibles, personnalisées
+                    et adaptées à vos besoins.
+                    Un problème informatique ? Nous sommes là pour vous aider !
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="services.html" class="btn btn-primary">
+                        Découvrir nos services
+                    </a>
+
+                    <a href="contact.html" class="btn btn-secondary">
+                        Nous contacter
+                    </a>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- INTRODUCTION -->
+        <section class="content-section">
+            <div class="section-heading">
+                <span class="section-tag">Qui sommes-nous ?</span>
+                <h2>La technologie à votre portée</h2>
+            </div>
+
+            <p class="section-description">
+                Je m'appelle Rémy Perrouelle, fondateur de ServicInfo
+                et étudiant en première année d'école de culture générale.
+
+                Passionné d'informatique, j'aime aider les personnes
+                rencontrant des difficultés avec leurs ordinateurs
+                et autres appareils numériques.
+
+                Mon objectif est simple : proposer des prestations
+                informatiques accessibles, tout en privilégiant
+                la qualité, la transparence et l'écoute.
+            </p>
+        </section>
+
+
+        <!-- SERVICES -->
+        <section class="content-section section-alt">
+            <div class="section-heading">
+                <span class="section-tag">Ce que nous proposons</span>
+                <h2>Nos services</h2>
+
+                <p>
+                    Des prestations variées pour répondre à vos besoins
+                    informatiques.
+                </p>
+            </div>
+
+            <div class="card-grid">
+
+                <article class="feature-card">
+                    <div class="feature-icon">💻</div>
+                    <h3>Réparation informatique</h3>
+                    <p>
+                        Diagnostic, dépannage et résolution
+                        de problèmes informatiques.
+                    </p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">⚙️</div>
+                    <h3>Installation</h3>
+                    <p>
+                        Installation de systèmes d'exploitation,
+                        logiciels et composants.
+                    </p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">🌐</div>
+                    <h3>Développement</h3>
+                    <p>
+                        Création de logiciels, scripts et sites web
+                        adaptés à vos besoins.
+                    </p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">🎓</div>
+                    <h3>Formation</h3>
+                    <p>
+                        Apprentissage de la programmation
+                        et accompagnement informatique.
+                    </p>
+                </article>
+
+            </div>
+
+            <a href="services.html" class="btn btn-primary">
+                Voir tous les services
+            </a>
+        </section>
+
+
+        <!-- PRICING -->
+        <section class="content-section">
+            <div class="section-heading">
+                <span class="section-tag">Des prix accessibles</span>
+                <h2>Nos tarifs</h2>
+
+                <p>
+                    Des prix volontairement abordables, adaptés
+                    à notre statut d'étudiants.
+                </p>
+            </div>
+
+            <div class="pricing-grid">
+
+                <article class="pricing-card">
+                    <h3>Assistance à distance</h3>
+                    <p class="price">5€</p>
+                    <p>
+                        Une aide informatique à distance
+                        pour résoudre vos problèmes.
+                    </p>
+                </article>
+
+                <article class="pricing-card pricing-featured">
+                    <span class="pricing-badge">Populaire</span>
+                    <h3>Installation de logiciels</h3>
+                    <p class="price">10€</p>
+                    <p>
+                        Installation et configuration
+                        de vos logiciels.
+                    </p>
+                </article>
+
+                <article class="pricing-card">
+                    <h3>Réparation informatique</h3>
+                    <p class="price">20€</p>
+                    <p>
+                        Diagnostic et réparation
+                        de votre matériel informatique.
+                    </p>
+                </article>
+
+            </div>
+
+            <p class="small-note">
+                Les tarifs peuvent varier selon la complexité
+                et la nature de la prestation.
+            </p>
+
+            <a href="services.html" class="text-link">
+                Consulter tous les tarifs →
+            </a>
+        </section>
+
+
+        <!-- TRUST / REASSURANCE -->
+        <section class="content-section section-alt">
+            <div class="section-heading">
+                <span class="section-tag">Notre engagement</span>
+                <h2>Et en cas de problème ?</h2>
+            </div>
+
+            <p class="section-description">
+                Votre matériel et vos données sont importants.
+                Nous privilégions donc toujours la prudence
+                et la transparence.
+            </p>
+
+            <ol class="process-list">
+                <li>
+                    <div>
+                        <strong>Identification du problème</strong>
+                        <p>
+                            Nous commençons par analyser
+                            la situation afin de comprendre
+                            l'origine du problème.
+                        </p>
+                    </div>
+                </li>
+
+                <li>
+                    <div>
+                        <strong>Diagnostic et intervention</strong>
+                        <p>
+                            Si nous pouvons résoudre le problème
+                            sans prendre de risque excessif,
+                            nous procédons à l'intervention.
+                        </p>
+                    </div>
+                </li>
+
+                <li>
+                    <div>
+                        <strong>Orientation vers un professionnel</strong>
+                        <p>
+                            Si le problème dépasse nos compétences
+                            ou présente un risque trop important,
+                            nous vous recommandons de consulter
+                            un professionnel qualifié.
+                        </p>
+                    </div>
+                </li>
+            </ol>
+        </section>
+
+
+        <!-- CONTACT CTA -->
+        <section class="contact-banner">
+            <h2>Un problème informatique ?</h2>
+
+            <p>
+                N'hésitez pas à nous contacter !
+                Nous serons ravis de discuter de votre projet.
+            </p>
+
+            <a href="contact.html" class="btn btn-white">
+                Nous contacter
+            </a>
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <p><strong>ServicInfo</strong> — Votre informatique, notre passion.</p>
+        <p>© 2026 ServicInfo. Tous droits réservés.</p>
+
+        <div class="footer-links">
+            <a href="index.html">Accueil</a>
+            <a href="services.html">Services</a>
+            <a href="contact.html">Contact</a>
+            <a href="collaborateurs.html">Collaborateurs</a>
+        </div>
+    </footer>
+
 </body>
 </html>
