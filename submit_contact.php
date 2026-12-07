@@ -1,48 +1,62 @@
 <?php
 
+use PHPMailer\PHPMailer\PHPMailer;
+use PHPMailer\PHPMailer\Exception;
+
+require __DIR__ . '/vendor/autoload.php';
+
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     header("Location: contact.html");
     exit;
 }
 
-// Retrieve and clean form data
 $name = trim($_POST["name"] ?? "");
 $email = trim($_POST["email"] ?? "");
 $message = trim($_POST["message"] ?? "");
 
-// Validate fields
-if (empty($name) || empty($email) || empty($message)) {
-    exit("Please fill in all fields.");
+if (
+    empty($name) ||
+    empty($email) ||
+    empty($message) ||
+    !filter_var($email, FILTER_VALIDATE_EMAIL)
+) {
+    exit("Invalid form data.");
 }
 
-if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    exit("Please enter a valid email address.");
-}
+$mail = new PHPMailer(true);
 
-// Prevent excessively long input
-if (strlen($name) > 100 || strlen($email) > 254 || strlen($message) > 5000) {
-    exit("Your message is too long.");
-}
+try {
+    $mail->isSMTP();
 
-// Email configuration
-$recipient = "contactus.servicinfo@proton.me";
-$subject = "New message from ServicInfo website";
+    // Proton Mail Bridge settings
+    $mail->Host = '127.0.0.1';
+    $mail->SMTPAuth = true;
+    $mail->Username = 'YOUR_BRIDGE_USERNAME';
+    $mail->Password = 'YOUR_BRIDGE_PASSWORD';
+    $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+    $mail->Port = 1025;
 
-$body = "You received a new message from your website.\n\n";
-$body .= "Name: " . $name . "\n";
-$body .= "Email: " . $email . "\n\n";
-$body .= "Message:\n" . $message;
+    $mail->setFrom(
+        'contactus.servicinfo@proton.me',
+        'ServicInfo Website'
+    );
 
-// Headers
-$headers = "From: ServicInfo Website <contactus.servicinfo@proton.me>\r\n";
-$headers .= "Reply-To: " . $email . "\r\n";
-$headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
+    $mail->addAddress('contactus.servicinfo@proton.me');
+    $mail->addReplyTo($email, $name);
 
-// Send email
-if (mail($recipient, $subject, $body, $headers)) {
+    $mail->CharSet = 'UTF-8';
+    $mail->Subject = 'New message from ServicInfo';
+
+    $mail->Body =
+        "Name: $name\n" .
+        "Email: $email\n\n" .
+        "Message:\n$message";
+
+    $mail->send();
+
     echo "Your message has been sent successfully!";
-} else {
-    echo "Sorry, an error occurred while sending your message.";
-}
 
-?>
+} catch (Exception $e) {
+    error_log("Mail error: " . $mail->ErrorInfo);
+    echo "Sorry, your message could not be sent. Please try again later.";
+}
