@@ -18,5 +18,20 @@
         </nav>
     </header>
     <h1>Contact</h1>
+    <p>If you have any questions or inquiries, please feel free to reach out to us using the contact form below or through the provided contact information.</p>
+    <form action="submit_contact.php" method="post">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required>
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+        <label for="message">Message:</label>
+        <textarea id="message" name="message" required></textarea>
+        <button type="submit">Send</button>
+    </form>
+    <p>Alternatively, you can reach us at:</p>
+    <ul>
+        <li>Email: contactus.servicinfo@proton.me</li>
+        <li>Phone: +41 77 534 61 19</li>
+    </ul>
 </body>
 </html>
