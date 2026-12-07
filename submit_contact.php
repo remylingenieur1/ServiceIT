@@ -34,7 +34,7 @@ $body .= "Email: " . $email . "\n\n";
 $body .= "Message:\n" . $message;
 
 // Headers
-$headers = "From: ServicInfo Website <no-reply@yourdomain.com>\r\n";
+$headers = "From: ServicInfo Website <contactus.servicinfo@proton.me>\r\n";
 $headers .= "Reply-To: " . $email . "\r\n";
 $headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
 
