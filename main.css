@@ -704,3 +704,233 @@ select:focus {
 ::-webkit-scrollbar-thumb:hover {
     background: var(--primary);
 }
+
+
+/* =========================================================
+   17. CONTACT PAGE
+========================================================= */
+
+.contact-page {
+    width: min(1100px, 94%);
+    margin: 65px auto;
+}
+
+/* Contact header */
+
+.contact-header {
+    max-width: 700px;
+    margin: 0 auto 45px;
+}
+
+.contact-tag {
+    display: inline-block;
+    padding: 7px 15px;
+    margin-bottom: 15px;
+    background: var(--primary-light);
+    color: var(--primary);
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.contact-header h1 {
+    margin-bottom: 15px;
+}
+
+.contact-header p {
+    font-size: 17px;
+}
+
+/* Main layout */
+
+.contact-container {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 25px;
+    align-items: stretch;
+    text-align: left;
+}
+
+/* Cards */
+
+.contact-form-card,
+.contact-info-card {
+    padding: 35px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.contact-form-card:hover,
+.contact-info-card:hover {
+    box-shadow: var(--shadow-lg);
+    border-color: rgba(56, 103, 255, 0.25);
+}
+
+.contact-form-card h2,
+.contact-info-card h2 {
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.contact-form-card > p,
+.contact-info-card > p {
+    margin-bottom: 28px;
+}
+
+/* Form */
+
+.contact-form-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    max-width: none;
+    padding: 14px 16px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-size: 14px;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: var(--text-muted);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 150px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    background: white;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(56, 103, 255, 0.12);
+}
+
+/* Submit button */
+
+.contact-submit {
+    width: 100%;
+    margin-top: 5px;
+    padding: 15px 20px;
+    border-radius: var(--radius-sm);
+    font-size: 15px;
+}
+
+/* Contact information */
+
+.contact-info-card {
+    background: linear-gradient(
+        145deg,
+        var(--nav-background),
+        #1D315F
+    );
+    color: white;
+}
+
+.contact-info-card h2 {
+    color: white;
+}
+
+.contact-info-card > p {
+    color: #C5D0E5;
+}
+
+.contact-info-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.contact-info-item:last-child {
+    border-bottom: none;
+}
+
+.contact-info-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    background: rgba(56, 103, 255, 0.25);
+    color: var(--secondary);
+    border-radius: 13px;
+    font-size: 22px;
+}
+
+.contact-info-item h3 {
+    color: white;
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+.contact-info-item a {
+    color: #C5D0E5;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.contact-info-item a:hover {
+    color: var(--secondary);
+}
+
+/* Responsive design */
+
+@media (max-width: 768px) {
+
+    .contact-page {
+        margin: 40px auto;
+    }
+
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-form-card,
+    .contact-info-card {
+        padding: 25px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .contact-page {
+        width: 92%;
+    }
+
+    .contact-form-card,
+    .contact-info-card {
+        padding: 20px;
+    }
+
+    .contact-header p {
+        font-size: 15px;
+    }
+
+}
