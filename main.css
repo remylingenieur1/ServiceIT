@@ -2041,6 +2041,27 @@ select:focus {
     box-shadow: var(--shadow);
 }
 
+.support-container #edge-chat .vdk-edge {
+    --vdk-accent: #3867FF;
+    --vdk-accent-contrast: #FFFFFF;
+    --vdk-accent-icon: #FFFFFF;
+    --vdk-link: #3867FF;
+    --vdk-bg: #FFFFFF;
+    --vdk-surface: #F8FAFF;
+    --vdk-surface-2: #EEF3FF;
+    --vdk-text: #101828;
+    --vdk-muted: #667085;
+    --vdk-border: #E4EAF3;
+    --vdk-border-strong: #D0D9E8;
+    --vdk-composer-surface: #FFFFFF;
+    --vdk-transcript-bg: #FFFFFF;
+    --vdk-font: Inter, "Segoe UI", Arial, sans-serif;
+    --vdk-radius: 14px;
+    --vdk-radius-sm: 8px;
+    --vdk-radius-bubble: 14px;
+    --vdk-shadow: 0 18px 45px rgba(16, 24, 40, 0.10);
+}
+
 @media (max-width: 650px) {
     .support-page .support-hero {
         min-height: 260px;
