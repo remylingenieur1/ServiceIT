@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Obtenez de l'aide informatique avec l'assistant SwissIT.">
+    <title>SwissIT - Support</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+
+<body class="support-page">
+    <header>
+        <nav>
+            <a class="nav-brand" href="index.html" aria-label="SwissIT - Accueil">
+                <img src="logo-white.png" alt="SwissIT">
+            </a>
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="support.html" aria-current="page">Support</a></li>
+                <li><a href="collaborateurs.html">Collaborateurs</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-hero support-hero">
+            <span class="contact-tag">Assistance</span>
+            <h1>Support SwissIT</h1>
+            <p>Posez votre question à notre assistant.</p>
+        </section>
+
+        <section class="support-container" aria-label="Assistant de support">
+            <div id="edge-chat" style="height: 600px">
+                <link rel="stylesheet" href="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.css">
+                <script src="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.js"></script>
+                <script>
+                    fetch("https://vdk-viber-runtime-prod.bot.botpress.host/edge/bots/5758223f-2d2c-4355-9910-04717bbd2558/config")
+                        .then((res) => res.json())
+                        .then(({ webchat }) =>
+                            VdkEdgeWebchat.mount({
+                                ...webchat,
+                                mode: "embed",
+                                baseUrl: "https://vdk-viber-runtime-prod.bot.botpress.host",
+                                botId: "5758223f-2d2c-4355-9910-04717bbd2558",
+                                target: document.getElementById("edge-chat")
+                            })
+                        );
+                </script>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p><strong>SwissIT</strong> — Votre informatique, notre passion.</p>
+        <p>© 2026 SwissIT. Tous droits réservés.</p>
+        <div class="footer-links">
+            <a href="index.html">Accueil</a>
+            <a href="services.html">Services</a>
+            <a href="contact.html">Contact</a>
+            <a href="support.html" aria-current="page">Support</a>
+            <a href="collaborateurs.html">Collaborateurs</a>
+            <a href="terms.html">Conditions d'utilisation</a>
+        </div>
+    </footer>
+</body>
+</html>
