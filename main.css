@@ -131,6 +131,9 @@ nav {
     position: sticky;
     top: 0;
     z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 
     background: rgba(16, 26, 53, 0.96);
     backdrop-filter: blur(16px);
@@ -138,6 +141,23 @@ nav {
 
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     box-shadow: 0 5px 25px rgba(16, 24, 40, 0.15);
+
+    max-width: none;
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+    height: 48px;
+    margin-left: max(20px, calc((100vw - var(--content-width)) / 2));
+}
+
+.nav-brand img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    border-radius: var(--radius-sm);
 }
 
 nav ul {
@@ -148,8 +168,7 @@ nav ul {
     justify-content: center;
     flex-wrap: wrap;
 
-    max-width: var(--content-width);
-    margin: auto;
+    margin: 0 max(20px, calc((100vw - var(--content-width)) / 2)) 0 auto;
     padding: 8px 20px;
 }
 
@@ -617,8 +636,19 @@ select:focus {
 
 @media (max-width: 768px) {
 
+    .nav-brand {
+        height: 42px;
+        margin-left: 10px;
+    }
+
+    .nav-brand img {
+        width: 42px;
+        height: 42px;
+    }
+
     nav ul {
-        padding: 8px;
+        margin-right: 4px;
+        padding: 8px 4px;
     }
 
     nav ul li a {
@@ -667,6 +697,8 @@ select:focus {
 
     nav ul {
         gap: 2px;
+        margin-right: 2px;
+        padding: 6px 2px;
     }
 
     nav ul li a {
