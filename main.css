@@ -2028,12 +2028,14 @@ select:focus {
 }
 
 .support-container {
-    width: min(900px, calc(100% - 40px));
+    width: min(1000px, calc(100% - 40px));
     margin: 64px auto;
 }
 
 .support-container #edge-chat {
     width: 100%;
+    max-width: 1000px;
+    margin-inline: auto;
     overflow: hidden;
     background: white;
     border: 1px solid var(--border);
