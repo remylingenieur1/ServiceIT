@@ -134,6 +134,9 @@ nav {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    width: 100%;
+    min-height: 64px;
+    padding: 6px 0;
 
     background: rgba(16, 26, 53, 0.96);
     backdrop-filter: blur(16px);
@@ -149,13 +152,13 @@ nav {
     display: flex;
     align-items: center;
     flex: 0 0 auto;
-    height: 48px;
+    height: clamp(44px, 5vw, 56px);
     margin-left: max(20px, calc((100vw - var(--content-width)) / 2));
 }
 
 .nav-brand img {
-    width: 48px;
-    height: 48px;
+    width: clamp(44px, 5vw, 56px);
+    height: clamp(44px, 5vw, 56px);
     object-fit: contain;
     border-radius: var(--radius-sm);
 }
@@ -166,7 +169,8 @@ nav ul {
     display: flex;
     align-items: center;
     justify-content: center;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    min-width: 0;
 
     margin: 0 max(20px, calc((100vw - var(--content-width)) / 2)) 0 auto;
     padding: 8px 20px;
@@ -636,6 +640,11 @@ select:focus {
 
 @media (max-width: 768px) {
 
+    nav {
+        min-height: 56px;
+        padding: 4px 0;
+    }
+
     .nav-brand {
         height: 42px;
         margin-left: 10px;
@@ -647,13 +656,24 @@ select:focus {
     }
 
     nav ul {
+        flex: 1;
+        justify-content: flex-end;
+        min-width: 0;
         margin-right: 4px;
         padding: 8px 4px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    nav ul::-webkit-scrollbar {
+        display: none;
     }
 
     nav ul li a {
         padding: 12px 15px;
         font-size: 13px;
+        white-space: nowrap;
     }
 
     ol {
@@ -702,7 +722,8 @@ select:focus {
     }
 
     nav ul li a {
-        padding: 10px;
+        padding: 10px 7px;
+        font-size: 12px;
     }
 
     ol li::before {
