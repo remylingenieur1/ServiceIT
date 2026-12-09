@@ -122,6 +122,39 @@ a:hover {
     color: var(--primary-dark);
 }
 
+.site-footer {
+    padding: 34px 24px;
+    background: #101a35;
+    text-align: center;
+}
+
+.site-footer p {
+    margin-bottom: 8px;
+    color: #b7c3d9;
+    font-size: 13px;
+}
+
+.site-footer strong {
+    color: white;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 18px;
+}
+
+.footer-links a {
+    color: #d3ddf0;
+    font-size: 13px;
+}
+
+.footer-links a:hover {
+    color: #83e8ee;
+}
+
 
 /* =========================================================
    03. NAVIGATION BAR
@@ -1850,6 +1883,119 @@ select:focus {
 
     .services-page .page-hero-actions .btn {
         width: 100%;
+    }
+}
+
+
+/* =========================================================
+   20. TERMS OF SERVICE
+========================================================= */
+
+.terms-page .terms-hero {
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 64px 24px;
+    background: linear-gradient(135deg, #101a35 0%, #1b2d5a 100%);
+}
+
+.terms-page .terms-hero h1,
+.terms-page .terms-hero p {
+    color: white;
+}
+
+.terms-page .terms-hero p {
+    margin-bottom: 0;
+}
+
+.terms-container {
+    width: min(860px, calc(100% - 40px));
+    margin: 64px auto;
+    padding: 48px;
+    text-align: left;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+}
+
+.terms-container h2 {
+    margin-top: 36px;
+    font-size: clamp(1.35rem, 3vw, 1.75rem);
+}
+
+.terms-container p,
+.terms-container li,
+.terms-container address {
+    color: var(--text-secondary);
+}
+
+.terms-container ul {
+    margin: 0 0 20px 22px;
+}
+
+.terms-container li {
+    margin-bottom: 8px;
+}
+
+.terms-container address {
+    margin: 14px 0 20px;
+    font-style: normal;
+    line-height: 1.9;
+}
+
+.terms-container .terms-thanks {
+    margin-top: 36px;
+    padding-top: 24px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+}
+
+.terms-page .site-footer {
+    padding: 34px 24px;
+    background: #101a35;
+    text-align: center;
+}
+
+.terms-page .site-footer p {
+    margin-bottom: 8px;
+    color: #b7c3d9;
+    font-size: 13px;
+}
+
+.terms-page .site-footer strong {
+    color: white;
+}
+
+.terms-page .footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 18px;
+}
+
+.terms-page .footer-links a {
+    color: #d3ddf0;
+    font-size: 13px;
+}
+
+.terms-page .footer-links a:hover {
+    color: #83e8ee;
+}
+
+@media (max-width: 650px) {
+    .terms-container {
+        width: calc(100% - 24px);
+        margin: 32px auto;
+        padding: 28px 20px;
+    }
+
+    .terms-page .terms-hero {
+        min-height: 260px;
+        padding: 48px 20px;
     }
 
     .services-page .pricing-notes {
