@@ -1888,10 +1888,11 @@ select:focus {
 
 
 /* =========================================================
-   20. TERMS OF SERVICE
+   20. TERMS OF SERVICE & PRIVACY POLICY
 ========================================================= */
 
-.terms-page .terms-hero {
+.terms-page .terms-hero,
+.privacy-page .privacy-hero {
     min-height: 300px;
     display: flex;
     flex-direction: column;
@@ -1902,11 +1903,14 @@ select:focus {
 }
 
 .terms-page .terms-hero h1,
-.terms-page .terms-hero p {
+.terms-page .terms-hero p,
+.privacy-page .privacy-hero h1,
+.privacy-page .privacy-hero p {
     color: white;
 }
 
-.terms-page .terms-hero p {
+.terms-page .terms-hero p,
+.privacy-page .privacy-hero p {
     margin-bottom: 0;
 }
 
@@ -1953,23 +1957,27 @@ select:focus {
     border-top: 1px solid var(--border);
 }
 
-.terms-page .site-footer {
+.terms-page .site-footer,
+.privacy-page .site-footer {
     padding: 34px 24px;
     background: #101a35;
     text-align: center;
 }
 
-.terms-page .site-footer p {
+.terms-page .site-footer p,
+.privacy-page .site-footer p {
     margin-bottom: 8px;
     color: #b7c3d9;
     font-size: 13px;
 }
 
-.terms-page .site-footer strong {
+.terms-page .site-footer strong,
+.privacy-page .site-footer strong {
     color: white;
 }
 
-.terms-page .footer-links {
+.terms-page .footer-links,
+.privacy-page .footer-links {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
@@ -1977,12 +1985,14 @@ select:focus {
     margin-top: 18px;
 }
 
-.terms-page .footer-links a {
+.terms-page .footer-links a,
+.privacy-page .footer-links a {
     color: #d3ddf0;
     font-size: 13px;
 }
 
-.terms-page .footer-links a:hover {
+.terms-page .footer-links a:hover,
+.privacy-page .footer-links a:hover {
     color: #83e8ee;
 }
 
@@ -1993,7 +2003,8 @@ select:focus {
         padding: 28px 20px;
     }
 
-    .terms-page .terms-hero {
+    .terms-page .terms-hero,
+    .privacy-page .privacy-hero {
         min-height: 260px;
         padding: 48px 20px;
     }
