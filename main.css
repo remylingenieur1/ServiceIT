@@ -916,6 +916,27 @@ select:focus {
     box-shadow: 0 0 0 4px rgba(56, 103, 255, 0.12);
 }
 
+.legal-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.legal-consent input {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    accent-color: var(--primary);
+}
+
+.legal-consent label {
+    cursor: pointer;
+}
+
 /* Submit button */
 
 .contact-submit {
