@@ -10,6 +10,14 @@
         "privacy.html",
         "terms.html"
     ];
+    const criticalAssets = [
+        { path: "main.css", type: "text/css" },
+        { path: "dashboard.css", type: "text/css" },
+        { path: "dashboard.js", type: "javascript" },
+        { path: "dashboard-auth.js", type: "javascript" },
+        { path: "logo.png", type: "image/png" },
+        { path: "logo-white.png", type: "image/png" }
+    ];
     const botpressConfigUrl = "https://vdk-viber-runtime-prod.bot.botpress.host/edge/bots/5758223f-2d2c-4355-9910-04717bbd2558/config";
     const web3formsUrl = "https://api.web3forms.com/submit";
     const githubRunsUrl = "https://api.github.com/repos/remylingenieur1/SwissIT/actions/runs?per_page=100&exclude_pull_requests=true";
@@ -45,17 +53,35 @@
             const startedAt = performance.now();
             try {
                 const response = await request(new URL(page, window.location.href), {
-                    method: "HEAD",
+                    method: "GET",
                     cache: "no-store"
                 });
-                return { page, ok: response.ok, status: response.status, duration: performance.now() - startedAt };
+                const content = await response.text();
+                const parsed = new DOMParser().parseFromString(content, "text/html");
+                return {
+                    page,
+                    ok: response.ok,
+                    status: response.status,
+                    duration: performance.now() - startedAt,
+                    titlePresent: response.ok && Boolean(parsed.title.trim()),
+                    h1Present: response.ok && Boolean(parsed.querySelector("h1")?.textContent.trim())
+                };
             } catch {
-                return { page, ok: false, status: null, duration: performance.now() - startedAt };
+                return {
+                    page,
+                    ok: false,
+                    status: null,
+                    duration: performance.now() - startedAt,
+                    titlePresent: false,
+                    h1Present: false
+                };
             }
         }));
+        const assetResults = await Promise.all(criticalAssets.map(checkAsset));
         const failures = results.filter((result) => !result.ok).length;
         const averageTime = Math.round(results.reduce((total, result) => total + result.duration, 0) / results.length);
         renderPageChecks(results, averageTime);
+        renderIntegrityChecks(results, assetResults);
         if (failures === 0) {
             setStatus("status-site", "online", "En ligne", `${sitePages.length} pages · ${averageTime} ms en moyenne`);
         } else if (failures === sitePages.length) {
@@ -63,6 +89,85 @@
         } else {
             setStatus("status-site", "warning", "À vérifier", `${failures} page(s) sur ${sitePages.length} injoignable(s)`);
         }
+    }
+
+    async function checkAsset(asset) {
+        const startedAt = performance.now();
+        try {
+            const response = await request(new URL(asset.path, window.location.href), {
+                method: "HEAD",
+                cache: "no-store"
+            });
+            const contentType = response.headers.get("Content-Type") || "";
+            return {
+                path: asset.path,
+                status: response.status,
+                contentType,
+                ok: response.ok && contentType.toLowerCase().includes(asset.type),
+                duration: performance.now() - startedAt
+            };
+        } catch {
+            return {
+                path: asset.path,
+                status: null,
+                contentType: "",
+                ok: false,
+                duration: performance.now() - startedAt
+            };
+        }
+    }
+
+    function renderIntegrityChecks(pageResults, assetResults) {
+        const checks = [];
+        for (const result of pageResults) {
+            checks.push({
+                resource: result.page,
+                check: "Titre HTML",
+                ok: result.titlePresent,
+                detail: result.titlePresent ? "Titre présent" : "Titre absent ou page inaccessible"
+            });
+            checks.push({
+                resource: result.page,
+                check: "H1 principal",
+                ok: result.h1Present,
+                detail: result.h1Present ? "H1 présent" : "H1 absent ou page inaccessible"
+            });
+        }
+        for (const asset of assetResults) {
+            checks.push({
+                resource: asset.path,
+                check: "Disponibilité et type",
+                ok: asset.ok,
+                detail: asset.status
+                    ? `HTTP ${asset.status} · ${asset.contentType.split(";")[0] || "type inconnu"}`
+                    : "Ressource inaccessible"
+            });
+        }
+
+        const checkList = document.getElementById("integrity-check-list");
+        checkList.replaceChildren();
+        let passed = 0;
+        for (const check of checks) {
+            const row = document.createElement("tr");
+            const resource = document.createElement("td");
+            const checkName = document.createElement("td");
+            const statusCell = document.createElement("td");
+            const detail = document.createElement("td");
+            const status = document.createElement("span");
+            resource.textContent = check.resource;
+            checkName.textContent = check.check;
+            status.className = `monitor-cell-status ${check.ok ? "online" : "offline"}`;
+            status.textContent = check.ok ? "Conforme" : "À vérifier";
+            detail.textContent = check.detail;
+            statusCell.append(status);
+            row.append(resource, checkName, statusCell, detail);
+            checkList.append(row);
+            if (check.ok) {
+                passed += 1;
+            }
+        }
+        document.getElementById("integrity-summary").textContent =
+            `${passed} / ${checks.length} contrôles conformes`;
     }
 
     function renderPageChecks(results, averageTime) {
