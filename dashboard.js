@@ -164,7 +164,7 @@
         const url = new URL(`https://${configuredCode}.goatcounter.com/api/v0/${endpoint}`);
         url.searchParams.set("start", start);
         url.searchParams.set("end", roundedUtcDate(new Date()));
-        if (endpoint === "stats/hits") {
+        if (endpoint === "stats/hits" || endpoint === "stats/toprefs" || endpoint === "stats/browsers") {
             url.searchParams.set("limit", "100");
         }
         const response = await request(url, {
@@ -214,6 +214,62 @@
         }
     }
 
+    function renderBreakdown(listId, entries, emptyMessage) {
+        const list = document.getElementById(listId);
+        list.replaceChildren();
+        const items = Array.isArray(entries) ? entries.slice(0, 5) : [];
+        if (items.length === 0) {
+            const item = document.createElement("li");
+            item.textContent = emptyMessage;
+            list.append(item);
+            return;
+        }
+        for (const entry of items) {
+            const item = document.createElement("li");
+            const name = document.createElement("span");
+            const count = document.createElement("span");
+            name.textContent = entry.name || "Inconnu";
+            name.title = name.textContent;
+            count.textContent = new Intl.NumberFormat("fr-CH").format(entry.count || 0);
+            item.append(name, count);
+            list.append(item);
+        }
+    }
+
+    function renderTrafficChart(stats) {
+        const chart = document.getElementById("visits-chart");
+        const bars = document.getElementById("chart-bars");
+        const labels = document.getElementById("chart-labels");
+        bars.replaceChildren();
+        labels.replaceChildren();
+
+        const days = Array.isArray(stats) ? stats.slice(-30) : [];
+        const maximum = Math.max(1, ...days.map((day) => Number(day.daily) || 0));
+        const formatDate = new Intl.DateTimeFormat("fr-CH", { day: "numeric", month: "short", timeZone: "UTC" });
+        for (const [index, day] of days.entries()) {
+            const value = Number(day.daily) || 0;
+            const bar = document.createElement("span");
+            const date = new Date(`${day.day}T00:00:00Z`);
+            bar.className = "chart-bar";
+            bar.style.height = `${Math.max(value ? 4 : 1, (value / maximum) * 100)}%`;
+            bar.title = `${formatDate.format(date)} · ${new Intl.NumberFormat("fr-CH").format(value)} visiteurs`;
+            bar.setAttribute("aria-hidden", "true");
+            bars.append(bar);
+
+            const label = document.createElement("span");
+            label.textContent = index === 0 || index === days.length - 1 || index % 5 === 0
+                ? formatDate.format(date)
+                : "";
+            labels.append(label);
+        }
+
+        const periodTotal = days.reduce((total, day) => total + (Number(day.daily) || 0), 0);
+        chart.setAttribute(
+            "aria-label",
+            `Visiteurs quotidiens sur ${days.length} jours. Total : ${new Intl.NumberFormat("fr-CH").format(periodTotal)}.`
+        );
+    }
+
     async function loadStats(apiKey) {
         if (!configuredCode || !/^[a-z0-9][a-z0-9-]*$/.test(configuredCode)) {
             throw new Error("Renseignez d’abord l’identifiant de votre site dans analytics-config.js.");
@@ -222,12 +278,30 @@
             throw new Error("Collez votre clé API GoatCounter pour continuer.");
         }
 
-        const pages = await fetchGoatCounter("stats/hits", apiKey, periodStart(30));
-        document.getElementById("visitors-month").textContent =
-            new Intl.NumberFormat("fr-CH").format(pages.total || 0);
+        const start = periodStart(30);
+        const [totals, pages, referrers, browsers] = await Promise.all([
+            fetchGoatCounter("stats/total", apiKey, start),
+            fetchGoatCounter("stats/hits", apiKey, start),
+            fetchGoatCounter("stats/toprefs", apiKey, start),
+            fetchGoatCounter("stats/browsers", apiKey, start)
+        ]);
+        const dailyStats = Array.isArray(totals.stats) ? totals.stats : [];
+        const weekTotal = dailyStats.slice(-7).reduce((total, day) => total + (Number(day.daily) || 0), 0);
+        const latestDay = dailyStats[dailyStats.length - 1];
+        const numberFormat = new Intl.NumberFormat("fr-CH");
+        document.getElementById("visitors-day").textContent = numberFormat.format(Number(latestDay?.daily) || 0);
+        document.getElementById("visitors-week").textContent = numberFormat.format(weekTotal);
+        document.getElementById("visitors-month").textContent = numberFormat.format(Number(totals.total) || 0);
+        document.getElementById("visitors-average").textContent =
+            numberFormat.format(Math.round((Number(totals.total) || 0) / 30));
+        document.getElementById("visitors-day-label").textContent = latestDay?.day
+            ? new Intl.DateTimeFormat("fr-CH", { dateStyle: "medium", timeZone: "UTC" }).format(new Date(`${latestDay.day}T00:00:00Z`))
+            : "jour le plus récent";
+        renderTrafficChart(dailyStats);
         renderTopPages(pages);
-        document.getElementById("metrics").hidden = false;
-        document.getElementById("top-pages").hidden = false;
+        renderBreakdown("referrer-list", referrers.stats, "Aucune source enregistrée sur cette période.");
+        renderBreakdown("browser-list", browsers.stats, "Aucun navigateur enregistré sur cette période.");
+        document.getElementById("analytics-results").hidden = false;
         document.getElementById("stats-updated").textContent =
             `Données chargées à ${new Intl.DateTimeFormat("fr-CH", { timeStyle: "short" }).format(new Date())}.`;
         document.getElementById("stats-updated").hidden = false;

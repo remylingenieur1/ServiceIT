@@ -211,17 +211,59 @@
                             <p class="error-message" id="api-error" role="alert" hidden></p>
                         </form>
 
-                        <div class="metrics-grid" id="metrics" hidden>
-                            <article class="metric-card">
-                                <p>Visiteurs uniques · 30 jours</p>
-                                <strong id="visitors-month">—</strong>
-                                <span>sur toutes les pages</span>
-                            </article>
-                        </div>
+                        <section class="analytics-results" id="analytics-results" hidden aria-label="Statistiques d’audience">
+                            <div class="metrics-grid">
+                                <article class="metric-card">
+                                    <p>Visiteurs · dernière journée</p>
+                                    <strong id="visitors-day">—</strong>
+                                    <span id="visitors-day-label">jour le plus récent</span>
+                                </article>
+                                <article class="metric-card">
+                                    <p>Visiteurs · 7 jours</p>
+                                    <strong id="visitors-week">—</strong>
+                                    <span>tous les sites et pages</span>
+                                </article>
+                                <article class="metric-card">
+                                    <p>Visiteurs · 30 jours</p>
+                                    <strong id="visitors-month">—</strong>
+                                    <span>tous les sites et pages</span>
+                                </article>
+                                <article class="metric-card">
+                                    <p>Moyenne quotidienne · 30 jours</p>
+                                    <strong id="visitors-average">—</strong>
+                                    <span>visiteurs par jour</span>
+                                </article>
+                            </div>
 
-                        <div class="top-pages" id="top-pages" hidden>
-                            <h4>Pages les plus consultées · 30 jours</h4>
-                            <ol id="page-list"></ol>
+                            <section class="traffic-chart" aria-labelledby="traffic-chart-title">
+                                <div class="results-heading">
+                                    <div>
+                                        <h4 id="traffic-chart-title">Tendance des visiteurs</h4>
+                                        <p>Visiteurs par jour · 30 derniers jours</p>
+                                    </div>
+                                </div>
+                                <div class="chart-scroll">
+                                    <div class="chart" id="visits-chart" role="img" aria-label="Graphique des visiteurs quotidiens sur 30 jours">
+                                        <div class="chart-bars" id="chart-bars"></div>
+                                        <div class="chart-labels" id="chart-labels" aria-hidden="true"></div>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <div class="audience-breakdowns">
+                                <section class="top-pages" aria-labelledby="top-pages-title">
+                                    <h4 id="top-pages-title">Pages les plus consultées · 30 jours</h4>
+                                    <ol id="page-list"></ol>
+                                </section>
+                                <section class="top-pages" aria-labelledby="top-referrers-title">
+                                    <h4 id="top-referrers-title">Sources de visite · 30 jours</h4>
+                                    <ol id="referrer-list"></ol>
+                                </section>
+                                <section class="top-pages" aria-labelledby="top-browsers-title">
+                                    <h4 id="top-browsers-title">Navigateurs · 30 jours</h4>
+                                    <ol id="browser-list"></ol>
+                                </section>
+                            </div>
                         </div>
 
                         <p class="stats-updated" id="stats-updated" hidden></p>
