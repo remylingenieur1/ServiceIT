@@ -189,7 +189,7 @@
         apiError.textContent = "";
         loadStatsButton.disabled = true;
         loadStatsButton.textContent = "Chargement…";
-        const apiKey = apiKeyInput.value.trim();
+        const apiKey = apiKeyInput.value.trim().replace(/^(?:Bearer\s+)+/i, "");
 
         try {
             await loadStats(apiKey);
