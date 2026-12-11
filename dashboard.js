@@ -160,6 +160,10 @@
         return `${date.toISOString().slice(0, 13)}:00:00Z`;
     }
 
+    function wait(milliseconds) {
+        return new Promise((resolve) => window.setTimeout(resolve, milliseconds));
+    }
+
     async function fetchGoatCounter(endpoint, apiKey, start) {
         const url = new URL(`https://${configuredCode}.goatcounter.com/api/v0/${endpoint}`);
         url.searchParams.set("start", start);
@@ -167,24 +171,32 @@
         if (endpoint === "stats/hits" || endpoint === "stats/toprefs" || endpoint === "stats/browsers") {
             url.searchParams.set("limit", "100");
         }
-        const response = await request(url, {
-            headers: {
-                Authorization: `Bearer ${apiKey}`,
-                "Content-Type": "application/json"
-            },
-            cache: "no-store"
-        });
-        if (response.status === 404) {
-            throw new Error(`Site ou API introuvable pour « ${configuredCode} ». Vérifiez le code du site GoatCounter.`);
+        for (let attempt = 0; attempt < 2; attempt += 1) {
+            const response = await request(url, {
+                headers: {
+                    Authorization: `Bearer ${apiKey}`,
+                    "Content-Type": "application/json"
+                },
+                cache: "no-store"
+            });
+            if (response.status === 429) {
+                if (attempt === 1) {
+                    throw new Error("GoatCounter limite encore les requêtes. Attendez quelques secondes avant de réessayer.");
+                }
+                const resetSeconds = Number(response.headers.get("X-Rate-Limit-Reset"));
+                await wait(Math.max(1000, Number.isFinite(resetSeconds) ? resetSeconds * 1000 : 1000));
+                continue;
+            }
+            if (response.status === 404) {
+                throw new Error(`Site ou API introuvable pour « ${configuredCode} ». Vérifiez le code du site GoatCounter.`);
+            }
+            const data = await response.json();
+            if (!response.ok) {
+                throw new Error(data.error || data.errors?.key?.[0] || `GoatCounter a répondu HTTP ${response.status}.`);
+            }
+            return data;
         }
-        if (response.status === 429) {
-            throw new Error("Limite de requêtes atteinte. Attendez une seconde avant de réessayer.");
-        }
-        const data = await response.json();
-        if (!response.ok) {
-            throw new Error(data.error || data.errors?.key?.[0] || `GoatCounter a répondu HTTP ${response.status}.`);
-        }
-        return data;
+        throw new Error("Impossible de charger les statistiques GoatCounter.");
     }
 
     function periodStart(days) {
@@ -279,12 +291,14 @@
         }
 
         const start = periodStart(30);
-        const [totals, pages, referrers, browsers] = await Promise.all([
-            fetchGoatCounter("stats/total", apiKey, start),
-            fetchGoatCounter("stats/hits", apiKey, start),
-            fetchGoatCounter("stats/toprefs", apiKey, start),
-            fetchGoatCounter("stats/browsers", apiKey, start)
-        ]);
+        const stats = [];
+        for (const [index, endpoint] of ["stats/total", "stats/hits", "stats/toprefs", "stats/browsers"].entries()) {
+            if (index > 0) {
+                await wait(350);
+            }
+            stats.push(await fetchGoatCounter(endpoint, apiKey, start));
+        }
+        const [totals, pages, referrers, browsers] = stats;
         const dailyStats = Array.isArray(totals.stats) ? totals.stats : [];
         const weekTotal = dailyStats.slice(-7).reduce((total, day) => total + (Number(day.daily) || 0), 0);
         const latestDay = dailyStats[dailyStats.length - 1];
