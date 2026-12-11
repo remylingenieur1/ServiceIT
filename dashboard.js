@@ -112,6 +112,9 @@
         const url = new URL(`https://${configuredCode}.goatcounter.com/api/v0/${endpoint}`);
         url.searchParams.set("start", start);
         url.searchParams.set("end", roundedUtcDate(new Date()));
+        if (endpoint === "stats/hits") {
+            url.searchParams.set("limit", "100");
+        }
         const response = await request(url, {
             headers: {
                 Authorization: `Bearer ${apiKey}`,
@@ -119,6 +122,12 @@
             },
             cache: "no-store"
         });
+        if (response.status === 404) {
+            throw new Error(`Site ou API introuvable pour « ${configuredCode} ». Vérifiez le code du site GoatCounter.`);
+        }
+        if (response.status === 429) {
+            throw new Error("Limite de requêtes atteinte. Attendez une seconde avant de réessayer.");
+        }
         const data = await response.json();
         if (!response.ok) {
             throw new Error(data.error || data.errors?.key?.[0] || `GoatCounter a répondu HTTP ${response.status}.`);
@@ -161,18 +170,9 @@
             throw new Error("Collez votre clé API GoatCounter pour continuer.");
         }
 
-        const startOfDay = new Date();
-        startOfDay.setUTCHours(0, 0, 0, 0);
-        const [today, month, pages] = await Promise.all([
-            fetchGoatCounter("stats/total", apiKey, roundedUtcDate(startOfDay)),
-            fetchGoatCounter("stats/total", apiKey, periodStart(30)),
-            fetchGoatCounter("stats/hits", apiKey, periodStart(30))
-        ]);
-
-        document.getElementById("visitors-day").textContent =
-            new Intl.NumberFormat("fr-CH").format(today.total || 0);
+        const pages = await fetchGoatCounter("stats/hits", apiKey, periodStart(30));
         document.getElementById("visitors-month").textContent =
-            new Intl.NumberFormat("fr-CH").format(month.total || 0);
+            new Intl.NumberFormat("fr-CH").format(pages.total || 0);
         renderTopPages(pages);
         document.getElementById("metrics").hidden = false;
         document.getElementById("top-pages").hidden = false;
