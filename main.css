@@ -1232,6 +1232,12 @@ select:focus {
     margin: 0 0 30px;
 }
 
+.homepage .site-creation-grid {
+    max-width: 1020px;
+    margin-inline: auto;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .homepage .feature-card,
 .homepage .pricing-card {
     position: relative;
