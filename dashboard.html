@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Tableau de bord SwissIT : état des services et statistiques de fréquentation.">
+    <title>SwissIT — Tableau de bord</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="stylesheet" href="dashboard.css">
+    <script src="analytics-config.js"></script>
+    <script src="dashboard.js" defer></script>
+</head>
+<body>
+    <div class="dashboard-shell">
+        <aside class="sidebar">
+            <a class="brand" href="index.html" aria-label="Retour au site SwissIT">
+                <img src="logo.png" alt="">
+                <span>Swiss<span>IT</span></span>
+            </a>
+
+            <p class="sidebar-label">ESPACE PERSONNEL</p>
+            <nav aria-label="Navigation du tableau de bord">
+                <a class="nav-link active" href="#overview" aria-current="page">
+                    <span aria-hidden="true">▦</span> Vue d’ensemble
+                </a>
+                <a class="nav-link" href="#services">
+                    <span aria-hidden="true">◉</span> Services
+                </a>
+                <a class="nav-link" href="#audience">
+                    <span aria-hidden="true">↗</span> Fréquentation
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <span class="sidebar-dot" aria-hidden="true"></span>
+                <span>Surveillance manuelle</span>
+            </div>
+        </aside>
+
+        <main class="main-content" id="overview">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">SWISSIT / ESPACE PERSONNEL</p>
+                    <h1>Vue d’ensemble</h1>
+                </div>
+                <a class="site-link" href="index.html" target="_blank" rel="noopener">
+                    Voir le site <span aria-hidden="true">↗</span>
+                </a>
+            </header>
+
+            <section class="welcome-row" aria-labelledby="welcome-title">
+                <div>
+                    <p class="eyebrow">VOTRE SITE, EN UN COUP D’ŒIL</p>
+                    <h2 id="welcome-title">Bonjour Rémy <span aria-hidden="true">✦</span></h2>
+                    <p>État du site, de ses outils et de son audience.</p>
+                </div>
+                <button class="refresh-button" id="refresh-checks" type="button">
+                    <span aria-hidden="true">↻</span> Actualiser les contrôles
+                </button>
+            </section>
+
+            <section class="service-section" id="services" aria-labelledby="services-title">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">DISPONIBILITÉ</p>
+                        <h2 id="services-title">État des services</h2>
+                    </div>
+                    <span class="checked-at" id="checked-at">Vérification en cours…</span>
+                </div>
+
+                <div class="status-grid">
+                    <article class="status-card" id="status-site">
+                        <div class="status-card-top">
+                            <span class="status-icon site-icon" aria-hidden="true">⌂</span>
+                            <span class="status-pill checking"><span></span> Vérification…</span>
+                        </div>
+                        <h3>Site SwissIT</h3>
+                        <p class="status-detail">Pages publiques du site</p>
+                        <p class="status-meta">GitHub Pages</p>
+                    </article>
+
+                    <article class="status-card" id="status-web3forms">
+                        <div class="status-card-top">
+                            <span class="status-icon forms-icon" aria-hidden="true">✉</span>
+                            <span class="status-pill checking"><span></span> Vérification…</span>
+                        </div>
+                        <h3>Web3Forms</h3>
+                        <p class="status-detail">API du formulaire de contact</p>
+                        <p class="status-meta">api.web3forms.com</p>
+                    </article>
+
+                    <article class="status-card" id="status-botpress">
+                        <div class="status-card-top">
+                            <span class="status-icon bot-icon" aria-hidden="true">✳</span>
+                            <span class="status-pill checking"><span></span> Vérification…</span>
+                        </div>
+                        <h3>Botpress</h3>
+                        <p class="status-detail">Configuration de l’assistant</p>
+                        <p class="status-meta">bot.botpress.host</p>
+                    </article>
+                </div>
+                <p class="section-note">
+                    Les contrôles vérifient que les pages et points d’accès répondent depuis votre navigateur.
+                    Web3Forms masque son statut HTTP au navigateur ; ce contrôle vérifie seulement que son hôte répond.
+                    Ces vérifications ne remplacent pas un test d’envoi ni une surveillance en continu.
+                </p>
+            </section>
+
+            <section class="audience-section" id="audience" aria-labelledby="audience-title">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">ANALYSE D’AUDIENCE</p>
+                        <h2 id="audience-title">Vos visiteurs</h2>
+                    </div>
+                    <a class="text-link" href="https://www.goatcounter.com/" target="_blank" rel="noopener">
+                        À propos de GoatCounter <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+
+                <div class="analytics-panel">
+                    <div class="analytics-content">
+                        <div class="analytics-intro">
+                            <div>
+                                <span class="analytics-mark" aria-hidden="true">↗</span>
+                                <h3>Statistiques de fréquentation</h3>
+                                <p id="analytics-description">
+                                    Connectez votre compte GoatCounter pour consulter les visiteurs de votre site.
+                                </p>
+                            </div>
+                            <a class="setup-link" href="https://www.goatcounter.com/signup" target="_blank" rel="noopener">
+                                Créer un compte <span aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+
+                        <div class="setup-notice" id="setup-notice">
+                            <strong>Configuration nécessaire</strong>
+                            <ol>
+                                <li>Créez un site GoatCounter et choisissez son identifiant.</li>
+                                <li>Inscrivez cet identifiant dans <code>analytics-config.js</code>.</li>
+                                <li>Ajoutez une clé API GoatCounter ci-dessous pour afficher vos statistiques.</li>
+                            </ol>
+                        </div>
+
+                        <form class="api-form" id="api-form">
+                            <label for="api-key">Clé API GoatCounter</label>
+                            <div class="api-input-row">
+                                <input
+                                    id="api-key"
+                                    name="api-key"
+                                    type="password"
+                                    autocomplete="off"
+                                    spellcheck="false"
+                                    placeholder="Collez votre clé API ici"
+                                    aria-describedby="api-help api-error"
+                                >
+                                <button type="submit" id="load-stats">Charger les statistiques</button>
+                            </div>
+                            <p id="api-help" class="input-help">
+                                La clé est utilisée uniquement dans cette page et n’est pas enregistrée.
+                                <a href="https://www.goatcounter.com/help/api" target="_blank" rel="noopener">Créer une clé API ↗</a>
+                            </p>
+                            <p class="error-message" id="api-error" role="alert" hidden></p>
+                        </form>
+
+                        <div class="metrics-grid" id="metrics" hidden>
+                            <article class="metric-card">
+                                <p>Visiteurs uniques · 24 h</p>
+                                <strong id="visitors-day">—</strong>
+                                <span>sur toutes les pages</span>
+                            </article>
+                            <article class="metric-card">
+                                <p>Visiteurs uniques · 30 jours</p>
+                                <strong id="visitors-month">—</strong>
+                                <span>sur toutes les pages</span>
+                            </article>
+                        </div>
+
+                        <div class="top-pages" id="top-pages" hidden>
+                            <h4>Pages les plus consultées · 30 jours</h4>
+                            <ol id="page-list"></ol>
+                        </div>
+
+                        <p class="stats-updated" id="stats-updated" hidden></p>
+                    </div>
+                    <div class="analytics-art" aria-hidden="true">
+                        <div class="art-orbit orbit-one"></div>
+                        <div class="art-orbit orbit-two"></div>
+                        <div class="art-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                        <span class="art-label">VISITES</span>
+                    </div>
+                </div>
+                <p class="privacy-note">
+                    Le tableau de bord est une page statique publique : ne placez jamais votre clé API dans le code du site.
+                    La clé saisie ici est effacée après la requête.
+                </p>
+            </section>
+
+            <footer class="dashboard-footer">
+                <span>SwissIT · Tableau de bord</span>
+                <a href="privacy.html">Confidentialité</a>
+            </footer>
+        </main>
+    </div>
+</body>
+</html>
