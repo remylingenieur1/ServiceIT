@@ -9,9 +9,32 @@
     <link rel="icon" type="image/png" href="logo.png">
     <link rel="stylesheet" href="dashboard.css">
     <script src="analytics-config.js"></script>
-    <script src="dashboard.js" defer></script>
+    <script src="dashboard-auth-config.js"></script>
+    <script src="dashboard-auth.js" defer></script>
 </head>
-<body>
+<body class="dashboard-locked">
+    <main class="auth-screen" id="login-screen">
+        <section class="auth-card" aria-labelledby="login-title">
+            <a class="brand auth-brand" href="index.html">
+                <img src="logo.png" alt="">
+                <span>Swiss<span>IT</span></span>
+            </a>
+            <p class="eyebrow">ESPACE PERSONNEL</p>
+            <h1 id="login-title">Connexion au tableau de bord</h1>
+            <p class="auth-description">Saisissez votre mot de passe pour continuer.</p>
+            <form id="login-form">
+                <label for="dashboard-password">Mot de passe</label>
+                <input id="dashboard-password" type="password" autocomplete="current-password" required>
+                <button id="login-button" type="submit">Accéder au tableau de bord</button>
+                <p class="auth-message" id="login-message" role="status" aria-live="polite"></p>
+            </form>
+            <p class="auth-warning">
+                Écran de confort uniquement : les fichiers restent publics sur GitHub Pages.
+                <a href="dashboard-password-setup.html">Configurer ou changer le mot de passe</a>.
+            </p>
+        </section>
+    </main>
+
     <div class="dashboard-shell">
         <aside class="sidebar">
             <a class="brand" href="index.html" aria-label="Retour au site SwissIT">
@@ -44,9 +67,12 @@
                     <p class="eyebrow">SWISSIT / ESPACE PERSONNEL</p>
                     <h1>Vue d’ensemble</h1>
                 </div>
-                <a class="site-link" href="index.html" target="_blank" rel="noopener">
-                    Voir le site <span aria-hidden="true">↗</span>
-                </a>
+                <div class="topbar-actions">
+                    <a class="site-link" href="index.html" target="_blank" rel="noopener">
+                        Voir le site <span aria-hidden="true">↗</span>
+                    </a>
+                    <button class="lock-button" id="lock-dashboard" type="button">Verrouiller</button>
+                </div>
             </header>
 
             <section class="welcome-row" aria-labelledby="welcome-title">

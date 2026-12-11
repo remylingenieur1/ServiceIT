@@ -1,0 +1,1 @@
+window.SWISSIT_DASHBOARD_PASSWORD = null;
