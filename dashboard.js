@@ -48,13 +48,14 @@
                     method: "HEAD",
                     cache: "no-store"
                 });
-                return { ok: response.ok, duration: performance.now() - startedAt };
+                return { page, ok: response.ok, status: response.status, duration: performance.now() - startedAt };
             } catch {
-                return { ok: false, duration: performance.now() - startedAt };
+                return { page, ok: false, status: null, duration: performance.now() - startedAt };
             }
         }));
         const failures = results.filter((result) => !result.ok).length;
         const averageTime = Math.round(results.reduce((total, result) => total + result.duration, 0) / results.length);
+        renderPageChecks(results, averageTime);
         if (failures === 0) {
             setStatus("status-site", "online", "En ligne", `${sitePages.length} pages · ${averageTime} ms en moyenne`);
         } else if (failures === sitePages.length) {
@@ -62,6 +63,54 @@
         } else {
             setStatus("status-site", "warning", "À vérifier", `${failures} page(s) sur ${sitePages.length} injoignable(s)`);
         }
+    }
+
+    function renderPageChecks(results, averageTime) {
+        const pageCheckList = document.getElementById("page-check-list");
+        pageCheckList.replaceChildren();
+        const onlineCount = results.filter((result) => result.ok).length;
+        const numberFormat = new Intl.NumberFormat("fr-CH");
+        document.getElementById("monitor-pages-online").textContent = `${onlineCount} / ${results.length}`;
+        document.getElementById("monitor-latency").textContent = `${numberFormat.format(averageTime)} ms`;
+        const byDuration = [...results].sort((left, right) => left.duration - right.duration);
+        const fastest = byDuration[0];
+        const slowest = byDuration[byDuration.length - 1];
+        const middle = Math.floor(byDuration.length / 2);
+        const median = byDuration.length % 2 === 0
+            ? (byDuration[middle - 1].duration + byDuration[middle].duration) / 2
+            : byDuration[middle].duration;
+        document.getElementById("monitor-fastest-page").textContent =
+            `${numberFormat.format(Math.round(fastest.duration))} ms`;
+        document.getElementById("monitor-fastest-label").textContent = fastest.page;
+        document.getElementById("monitor-slowest-page").textContent =
+            `${numberFormat.format(Math.round(slowest.duration))} ms`;
+        document.getElementById("monitor-slowest-label").textContent = slowest.page;
+        document.getElementById("monitor-median-latency").textContent =
+            `${numberFormat.format(Math.round(median))} ms`;
+
+        for (const result of results) {
+            const row = document.createElement("tr");
+            const pageCell = document.createElement("td");
+            const statusCell = document.createElement("td");
+            const httpCell = document.createElement("td");
+            const durationCell = document.createElement("td");
+            const status = document.createElement("span");
+
+            pageCell.textContent = result.page;
+            status.className = `monitor-cell-status ${result.ok ? "online" : "offline"}`;
+            status.textContent = result.ok ? "En ligne" : "Échec";
+            statusCell.append(status);
+            httpCell.textContent = result.status ? `HTTP ${result.status}` : "—";
+            durationCell.textContent = `${numberFormat.format(Math.round(result.duration))} ms`;
+            row.append(pageCell, statusCell, httpCell, durationCell);
+            pageCheckList.append(row);
+        }
+    }
+
+    function setServiceLatency(elementId, duration) {
+        document.getElementById(elementId).textContent = Number.isFinite(duration)
+            ? `${new Intl.NumberFormat("fr-CH").format(Math.round(duration))} ms`
+            : "Échec";
     }
 
     function setWorkflowStatus(cardId, linkId, run) {
@@ -102,10 +151,20 @@
             }
 
             const { workflow_runs: runs } = await response.json();
-            const monitorRun = runs.find((run) => run.path?.endsWith("/continuous-site-monitor.yml"));
-            const deploymentRun = runs.find((run) => run.path?.includes("pages-build-deployment"));
+            const latestFirst = (left, right) =>
+                Date.parse(right.run_started_at || right.created_at) - Date.parse(left.run_started_at || left.created_at);
+            const monitorRuns = runs
+                .filter((run) => run.path?.endsWith("/continuous-site-monitor.yml"))
+                .sort(latestFirst)
+                .slice(0, 30);
+            const deploymentRuns = runs
+                .filter((run) => run.path?.includes("pages-build-deployment"))
+                .sort(latestFirst);
+            const monitorRun = monitorRuns[0];
+            const deploymentRun = deploymentRuns[0];
             setWorkflowStatus("status-monitor", "monitor-report", monitorRun);
             setWorkflowStatus("status-deployment", "deployment-report", deploymentRun);
+            renderWorkflowMetrics(monitorRuns, deploymentRuns);
         } catch (error) {
             const detail = error instanceof Error ? error.message : "API GitHub inaccessible";
             setStatus("status-monitor", "warning", "Non vérifiable", detail);
@@ -113,25 +172,173 @@
         }
     }
 
+    function renderWorkflowMetrics(monitorRuns, deploymentRuns) {
+        const formatRate = (runs) => {
+            const completed = runs.filter((run) => run.status === "completed");
+            if (completed.length === 0) {
+                return { rate: "—", count: 0 };
+            }
+            const passed = completed.filter((run) => run.conclusion === "success").length;
+            return { rate: `${Math.round((passed / completed.length) * 100)}%`, count: completed.length };
+        };
+        const monitorRate = formatRate(monitorRuns);
+        const recentDeploymentRuns = deploymentRuns.slice(0, 30);
+        const deploymentRate = formatRate(recentDeploymentRuns);
+        const failedRuns = monitorRuns.filter(
+            (run) => run.status === "completed" && run.conclusion !== "success"
+        ).length;
+
+        document.getElementById("monitor-success-rate").textContent = monitorRate.rate;
+        document.getElementById("monitor-success-detail").textContent =
+            `${monitorRate.count} exécution(s) terminée(s)`;
+        document.getElementById("monitor-failure-count").textContent = String(failedRuns);
+        document.getElementById("deployment-success-rate").textContent = deploymentRate.rate;
+        document.getElementById("deployment-success-detail").textContent =
+            `${deploymentRate.count} déploiement(s) terminé(s)`;
+        const latestMonitorRun = monitorRuns[0];
+        const latestMonitorTimestamp = Date.parse(
+            latestMonitorRun?.run_started_at || latestMonitorRun?.created_at || ""
+        );
+        const monitorAge = document.getElementById("monitor-last-run-age");
+        monitorAge.textContent = formatAge(latestMonitorRun?.run_started_at || latestMonitorRun?.created_at);
+        monitorAge.classList.toggle(
+            "metric-alert",
+            Number.isFinite(latestMonitorTimestamp) && Date.now() - latestMonitorTimestamp > 45 * 60 * 1000
+        );
+        document.getElementById("monitor-average-duration").textContent =
+            averageRunDuration(monitorRuns);
+        document.getElementById("deployment-last-age").textContent =
+            formatAge(deploymentRuns[0]?.run_started_at || deploymentRuns[0]?.created_at);
+        document.getElementById("deployment-average-duration").textContent =
+            averageRunDuration(recentDeploymentRuns);
+        const weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
+        const deploymentsThisWeek = deploymentRuns.filter((run) =>
+            Date.parse(run.run_started_at || run.created_at) >= weekAgo
+        ).length;
+        document.getElementById("deployment-week-count").textContent = String(deploymentsThisWeek);
+        renderRunHistory(monitorRuns.slice(0, 14));
+    }
+
+    function formatAge(dateValue) {
+        const timestamp = Date.parse(dateValue || "");
+        if (!Number.isFinite(timestamp)) {
+            return "—";
+        }
+        const minutes = Math.max(0, Math.floor((Date.now() - timestamp) / 60000));
+        if (minutes < 60) {
+            return `${minutes} min`;
+        }
+        const hours = Math.floor(minutes / 60);
+        if (hours < 24) {
+            return `${hours} h`;
+        }
+        return `${Math.floor(hours / 24)} j`;
+    }
+
+    function averageRunDuration(runs) {
+        const durations = runs
+            .filter((run) => run.status === "completed")
+            .map((run) => {
+                const start = Date.parse(run.run_started_at || run.created_at);
+                const end = Date.parse(run.updated_at);
+                return Number.isFinite(start) && Number.isFinite(end) ? Math.max(0, end - start) : null;
+            })
+            .filter((duration) => duration !== null);
+        if (durations.length === 0) {
+            return "—";
+        }
+        return formatDuration(durations.reduce((total, duration) => total + duration, 0) / durations.length);
+    }
+
+    function formatDuration(milliseconds) {
+        const seconds = Math.round(milliseconds / 1000);
+        if (seconds < 60) {
+            return `${seconds} s`;
+        }
+        return `${Math.floor(seconds / 60)} min ${seconds % 60} s`;
+    }
+
+    function renderRunHistory(runs) {
+        const history = document.getElementById("monitor-run-history");
+        const bars = document.getElementById("monitor-run-bars");
+        const labels = document.getElementById("monitor-run-labels");
+        bars.replaceChildren();
+        labels.replaceChildren();
+
+        if (runs.length === 0) {
+            const empty = document.createElement("p");
+            empty.className = "monitor-history-empty";
+            empty.textContent = "Aucune exécution trouvée.";
+            bars.append(empty);
+            history.setAttribute("aria-label", empty.textContent);
+            return;
+        }
+
+        const getDuration = (run) => {
+            const start = Date.parse(run.run_started_at || run.created_at);
+            const end = run.status === "completed" ? Date.parse(run.updated_at) : Date.now();
+            return Math.max(1, end - start);
+        };
+        const maximumDuration = Math.max(...runs.map(getDuration));
+        const formatDate = new Intl.DateTimeFormat("fr-CH", { day: "numeric", month: "short" });
+        const successes = runs.filter((run) => run.conclusion === "success").length;
+
+        for (const [index, run] of runs.entries()) {
+            const startedAt = new Date(run.run_started_at || run.created_at);
+            const bar = document.createElement("a");
+            const durationMinutes = Math.round(getDuration(run) / 60000);
+            const state = run.status !== "completed"
+                ? "running"
+                : run.conclusion === "success"
+                    ? "success"
+                    : "failure";
+            bar.className = `monitor-run-bar ${state}`;
+            bar.href = run.html_url;
+            bar.target = "_blank";
+            bar.rel = "noopener";
+            bar.style.height = `${Math.max(10, (getDuration(run) / maximumDuration) * 100)}%`;
+            const runLabel = `${formatDate.format(startedAt)} · ${run.conclusion || run.status} · ${durationMinutes} min`;
+            bar.title = runLabel;
+            bar.setAttribute("aria-label", `${runLabel}. Ouvrir le rapport GitHub.`);
+            bars.append(bar);
+
+            const label = document.createElement("span");
+            label.textContent = index === 0 || index === runs.length - 1 || index % 4 === 0
+                ? formatDate.format(startedAt)
+                : "";
+            labels.append(label);
+        }
+
+        history.setAttribute(
+            "aria-label",
+            `${runs.length} dernières exécutions. ${successes} réussie(s), ${runs.length - successes} non réussie(s).`
+        );
+    }
+
     async function checkWeb3Forms() {
+        const startedAt = performance.now();
         try {
             const response = await request(web3formsUrl, {
                 method: "GET",
                 mode: "no-cors",
                 cache: "no-store"
             });
+            setServiceLatency("web3forms-latency", performance.now() - startedAt);
             const detail = response.type === "opaque"
                 ? "Hôte accessible · CORS masque le statut précis"
                 : `Réponse HTTP ${response.status} · aucun formulaire envoyé`;
             setStatus("status-web3forms", "online", "Hôte accessible", detail);
         } catch {
+            setServiceLatency("web3forms-latency", NaN);
             setStatus("status-web3forms", "warning", "Non vérifiable", "Échec de la requête depuis ce navigateur");
         }
     }
 
     async function checkBotpress() {
+        const startedAt = performance.now();
         try {
             const response = await request(botpressConfigUrl, { cache: "no-store" });
+            setServiceLatency("botpress-latency", performance.now() - startedAt);
             if (!response.ok) {
                 setStatus("status-botpress", "offline", "Erreur serveur", `Réponse HTTP ${response.status}`);
                 return;
@@ -139,6 +346,7 @@
             await response.json();
             setStatus("status-botpress", "online", "En ligne", "Configuration de l’assistant accessible");
         } catch {
+            setServiceLatency("botpress-latency", NaN);
             setStatus("status-botpress", "warning", "Non vérifiable", "Configuration inaccessible depuis ce navigateur");
         }
     }
@@ -150,6 +358,9 @@
         await Promise.all([checkSite(), checkWeb3Forms(), checkBotpress(), checkGitHubActions()]);
         checkedAt.textContent = `Dernier contrôle · ${new Intl.DateTimeFormat("fr-CH", {
             dateStyle: "medium",
+            timeStyle: "short"
+        }).format(new Date())}`;
+        document.getElementById("monitoring-updated").textContent = `Données actualisées · ${new Intl.DateTimeFormat("fr-CH", {
             timeStyle: "short"
         }).format(new Date())}`;
         refreshButton.disabled = false;
@@ -292,13 +503,24 @@
 
         const start = periodStart(30);
         const stats = [];
-        for (const [index, endpoint] of ["stats/total", "stats/hits", "stats/toprefs", "stats/browsers"].entries()) {
+        const endpoints = [
+            "stats/total",
+            "stats/hits",
+            "stats/toprefs",
+            "stats/browsers",
+            "stats/locations",
+            "stats/systems",
+            "stats/languages",
+            "stats/sizes",
+            "stats/campaigns"
+        ];
+        for (const [index, endpoint] of endpoints.entries()) {
             if (index > 0) {
                 await wait(350);
             }
             stats.push(await fetchGoatCounter(endpoint, apiKey, start));
         }
-        const [totals, pages, referrers, browsers] = stats;
+        const [totals, pages, referrers, browsers, locations, systems, languages, sizes, campaigns] = stats;
         const dailyStats = Array.isArray(totals.stats) ? totals.stats : [];
         const weekTotal = dailyStats.slice(-7).reduce((total, day) => total + (Number(day.daily) || 0), 0);
         const latestDay = dailyStats[dailyStats.length - 1];
@@ -315,6 +537,11 @@
         renderTopPages(pages);
         renderBreakdown("referrer-list", referrers.stats, "Aucune source enregistrée sur cette période.");
         renderBreakdown("browser-list", browsers.stats, "Aucun navigateur enregistré sur cette période.");
+        renderBreakdown("location-list", locations.stats, "Aucun pays enregistré sur cette période.");
+        renderBreakdown("system-list", systems.stats, "Aucun système enregistré sur cette période.");
+        renderBreakdown("language-list", languages.stats, "Aucune langue enregistrée sur cette période.");
+        renderBreakdown("size-list", sizes.stats, "Aucune taille d’écran enregistrée sur cette période.");
+        renderBreakdown("campaign-list", campaigns.stats, "Aucune campagne enregistrée sur cette période.");
         document.getElementById("analytics-results").hidden = false;
         document.getElementById("stats-updated").textContent =
             `Données chargées à ${new Intl.DateTimeFormat("fr-CH", { timeStyle: "short" }).format(new Date())}.`;

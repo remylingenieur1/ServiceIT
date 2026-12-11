@@ -50,6 +50,9 @@
                 <a class="nav-link" href="#services">
                     <span aria-hidden="true">◉</span> Services
                 </a>
+                <a class="nav-link" href="#monitoring">
+                    <span aria-hidden="true">⌁</span> Surveillance
+                </a>
                 <a class="nav-link" href="#audience">
                     <span aria-hidden="true">↗</span> Fréquentation
                 </a>
@@ -152,6 +155,150 @@
                     Les contrôles continus (liens internes, DNS, certificat TLS et erreurs JavaScript) sont exécutés toutes les 30 minutes par GitHub Actions.
                     Pour activer les alertes e-mail, ajoutez le secret <code>WEB3FORMS_ACCESS_KEY</code> dans
                     <a href="https://github.com/remylingenieur1/SwissIT/settings/secrets/actions" target="_blank" rel="noopener">les secrets Actions du dépôt</a>.
+                </p>
+            </section>
+
+            <section class="monitoring-section" id="monitoring" aria-labelledby="monitoring-title">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">SANTÉ TECHNIQUE</p>
+                        <h2 id="monitoring-title">Surveillance générale</h2>
+                    </div>
+                    <span class="checked-at" id="monitoring-updated">Chargement des mesures…</span>
+                </div>
+
+                <div class="metrics-grid monitoring-metrics" aria-label="Indicateurs de surveillance">
+                    <article class="metric-card">
+                        <p>Disponibilité des pages</p>
+                        <strong id="monitor-pages-online">—</strong>
+                        <span>au dernier contrôle</span>
+                    </article>
+                    <article class="metric-card">
+                        <p>Temps de réponse moyen</p>
+                        <strong id="monitor-latency">—</strong>
+                        <span>sur les pages testées</span>
+                    </article>
+                    <article class="metric-card">
+                        <p>Contrôles continus réussis</p>
+                        <strong id="monitor-success-rate">—</strong>
+                        <span id="monitor-success-detail">30 dernières exécutions</span>
+                    </article>
+                    <article class="metric-card">
+                        <p>Exécutions non réussies</p>
+                        <strong id="monitor-failure-count">—</strong>
+                        <span>parmi les 30 dernières</span>
+                    </article>
+                    <article class="metric-card">
+                        <p>Déploiements réussis</p>
+                        <strong id="deployment-success-rate">—</strong>
+                        <span id="deployment-success-detail">30 derniers déploiements</span>
+                    </article>
+                </div>
+
+                <section class="monitoring-extras" id="monitoring-extras" aria-labelledby="monitoring-extras-title">
+                    <h3 id="monitoring-extras-title">Dix mesures complémentaires</h3>
+                    <div class="metrics-grid monitor-extra-metrics">
+                        <article class="metric-card">
+                            <p>Page la plus rapide</p>
+                            <strong id="monitor-fastest-page">—</strong>
+                            <span id="monitor-fastest-label">au dernier contrôle</span>
+                        </article>
+                        <article class="metric-card">
+                            <p>Page la plus lente</p>
+                            <strong id="monitor-slowest-page">—</strong>
+                            <span id="monitor-slowest-label">au dernier contrôle</span>
+                        </article>
+                        <article class="metric-card">
+                            <p>Latence médiane</p>
+                            <strong id="monitor-median-latency">—</strong>
+                            <span>sur les pages testées</span>
+                        </article>
+                        <article class="metric-card">
+                            <p>Latence Web3Forms</p>
+                            <strong id="web3forms-latency">—</strong>
+                            <span>requête de disponibilité</span>
+                        </article>
+                        <article class="metric-card">
+                            <p>Latence Botpress</p>
+                            <strong id="botpress-latency">—</strong>
+                            <span>lecture de configuration</span>
+                        </article>
+                        <article class="metric-card">
+                            <p>Âge du dernier contrôle continu</p>
+                            <strong id="monitor-last-run-age">—</strong>
+                            <span>planification toutes les 30 min</span>
+                        </article>
+                        <article class="metric-card">
+                            <p>Durée moyenne du moniteur</p>
+                            <strong id="monitor-average-duration">—</strong>
+                            <span>exécutions terminées récentes</span>
+                        </article>
+                        <article class="metric-card">
+                            <p>Âge du dernier déploiement</p>
+                            <strong id="deployment-last-age">—</strong>
+                            <span>depuis le dernier lancement</span>
+                        </article>
+                        <article class="metric-card">
+                            <p>Durée moyenne de déploiement</p>
+                            <strong id="deployment-average-duration">—</strong>
+                            <span>déploiements terminés récents</span>
+                        </article>
+                        <article class="metric-card">
+                            <p>Déploiements · 7 jours</p>
+                            <strong id="deployment-week-count">—</strong>
+                            <span>lancés sur les 7 derniers jours</span>
+                        </article>
+                    </div>
+                </section>
+
+                <div class="monitoring-tools-grid">
+                    <section class="monitor-tool-panel" aria-labelledby="page-checks-title">
+                        <div class="results-heading">
+                            <div>
+                                <h3 id="page-checks-title">Diagnostic page par page</h3>
+                                <p>Code HTTP et latence mesurés lors du dernier contrôle</p>
+                            </div>
+                        </div>
+                        <div class="monitor-table-scroll">
+                            <table class="monitor-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Page</th>
+                                        <th scope="col">État</th>
+                                        <th scope="col">HTTP</th>
+                                        <th scope="col">Réponse</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="page-check-list">
+                                    <tr><td colspan="4">Contrôle en cours…</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="monitor-tool-panel" aria-labelledby="run-history-title">
+                        <div class="results-heading">
+                            <div>
+                                <h3 id="run-history-title">Historique des contrôles continus</h3>
+                                <p>Durée et résultat des 14 dernières exécutions GitHub Actions</p>
+                            </div>
+                        </div>
+                        <div class="monitor-history-scroll">
+                            <div class="monitor-history" id="monitor-run-history" role="group" aria-label="Historique des dernières exécutions du moniteur">
+                                <div class="monitor-run-bars" id="monitor-run-bars"></div>
+                                <div class="monitor-run-labels" id="monitor-run-labels" aria-hidden="true"></div>
+                            </div>
+                        </div>
+                        <p class="monitor-legend">
+                            <span><i class="legend-success"></i> Réussi</span>
+                            <span><i class="legend-failure"></i> Non réussie</span>
+                            <span><i class="legend-running"></i> En cours</span>
+                        </p>
+                    </section>
+                </div>
+                <p class="section-note">
+                    Les taux sont calculés sur les 30 dernières exécutions disponibles de chaque workflow.
+                    Les contrôles automatisés couvrent aussi les liens internes, le DNS, le certificat TLS et les erreurs JavaScript.
                 </p>
             </section>
 
@@ -262,6 +409,26 @@
                                 <section class="top-pages" aria-labelledby="top-browsers-title">
                                     <h4 id="top-browsers-title">Navigateurs · 30 jours</h4>
                                     <ol id="browser-list"></ol>
+                                </section>
+                                <section class="top-pages" aria-labelledby="top-locations-title">
+                                    <h4 id="top-locations-title">Visiteurs par pays · 30 jours</h4>
+                                    <ol id="location-list"></ol>
+                                </section>
+                                <section class="top-pages" aria-labelledby="top-systems-title">
+                                    <h4 id="top-systems-title">Systèmes d’exploitation · 30 jours</h4>
+                                    <ol id="system-list"></ol>
+                                </section>
+                                <section class="top-pages" aria-labelledby="top-languages-title">
+                                    <h4 id="top-languages-title">Langues · 30 jours</h4>
+                                    <ol id="language-list"></ol>
+                                </section>
+                                <section class="top-pages" aria-labelledby="top-sizes-title">
+                                    <h4 id="top-sizes-title">Tailles d’écran · 30 jours</h4>
+                                    <ol id="size-list"></ol>
+                                </section>
+                                <section class="top-pages" aria-labelledby="top-campaigns-title">
+                                    <h4 id="top-campaigns-title">Campagnes · 30 jours</h4>
+                                    <ol id="campaign-list"></ol>
                                 </section>
                             </div>
                         </div>

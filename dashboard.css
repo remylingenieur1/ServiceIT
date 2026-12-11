@@ -561,6 +561,185 @@ a {
     line-height: 1.6;
 }
 
+.monitoring-section {
+    margin-top: 39px;
+}
+
+.monitoring-metrics {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.monitoring-extras {
+    margin-top: 21px;
+}
+
+.monitoring-extras h3 {
+    margin: 0;
+    color: #3d4960;
+    font-size: 13px;
+    font-weight: 680;
+}
+
+.monitor-extra-metrics {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    margin-top: 10px;
+}
+
+.monitor-extra-metrics .metric-card {
+    min-width: 0;
+}
+
+.monitoring-tools-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 17px;
+}
+
+.monitor-tool-panel {
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--paper);
+    box-shadow: 0 2px 7px rgba(21, 37, 67, 0.025);
+}
+
+.monitor-tool-panel .results-heading {
+    margin-bottom: 10px;
+}
+
+.monitor-tool-panel .results-heading h3 {
+    margin: 0;
+    font-size: 12px;
+}
+
+.monitor-tool-panel .results-heading p {
+    margin: 3px 0 0;
+}
+
+.monitor-table-scroll,
+.monitor-history-scroll {
+    overflow-x: auto;
+}
+
+.monitor-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.monitor-table th,
+.monitor-table td {
+    padding: 7px 8px;
+    border-bottom: 1px solid #eff1f5;
+}
+
+.monitor-table th {
+    color: #8993a4;
+    font-size: 9px;
+    font-weight: 650;
+}
+
+.monitor-table td {
+    color: #5e6b80;
+}
+
+.monitor-cell-status {
+    font-weight: 680;
+}
+
+.monitor-cell-status.online {
+    color: var(--green);
+}
+
+.monitor-cell-status.offline {
+    color: var(--red);
+}
+
+.monitor-history {
+    min-width: 320px;
+}
+
+.monitor-run-bars,
+.monitor-run-labels {
+    display: grid;
+    grid-template-columns: repeat(14, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.monitor-run-bars {
+    height: 116px;
+    align-items: end;
+    border-bottom: 1px solid #dfe5ef;
+    background: repeating-linear-gradient(
+        to top,
+        transparent 0,
+        transparent 27px,
+        #edf0f5 28px,
+        transparent 29px
+    );
+}
+
+.monitor-run-bar {
+    display: block;
+    min-height: 8px;
+    border-radius: 3px 3px 0 0;
+}
+
+.monitor-run-bar.success,
+.legend-success {
+    background: var(--green);
+}
+
+.monitor-run-bar.failure,
+.legend-failure {
+    background: var(--red);
+}
+
+.monitor-run-bar.running,
+.legend-running {
+    background: var(--amber);
+}
+
+.monitor-run-labels {
+    min-height: 17px;
+    margin-top: 5px;
+    color: #8b95a5;
+    font-size: 8px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.monitor-history-empty {
+    grid-column: 1 / -1;
+    margin: auto;
+    color: #8993a4;
+    font-size: 10px;
+}
+
+.monitor-legend {
+    display: flex;
+    gap: 14px;
+    margin: 9px 0 0;
+    color: #748097;
+    font-size: 9px;
+}
+
+.monitor-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.monitor-legend i {
+    width: 7px;
+    height: 7px;
+    border-radius: 2px;
+}
+
 .audience-section {
     margin-top: 39px;
 }
@@ -756,6 +935,10 @@ a {
     font-size: 25px;
     line-height: 1.2;
     letter-spacing: -0.8px;
+}
+
+.metric-card strong.metric-alert {
+    color: var(--red);
 }
 
 .traffic-chart {
@@ -1003,6 +1186,14 @@ a {
     .analytics-panel {
         grid-template-columns: minmax(0, 1fr) 170px;
     }
+
+    .monitoring-metrics {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .monitor-extra-metrics {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
 }
 
 @media (max-width: 760px) {
@@ -1087,6 +1278,14 @@ a {
     .metrics-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
+    .monitor-extra-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .monitoring-tools-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 @media (max-width: 480px) {
@@ -1138,6 +1337,10 @@ a {
     }
 
     .metrics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .monitor-extra-metrics {
         grid-template-columns: 1fr;
     }
 }
