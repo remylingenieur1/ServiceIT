@@ -125,11 +125,33 @@
                         <p class="status-detail">Configuration de l’assistant</p>
                         <p class="status-meta">bot.botpress.host</p>
                     </article>
+
+                    <article class="status-card" id="status-monitor">
+                        <div class="status-card-top">
+                            <span class="status-icon monitor-icon" aria-hidden="true">◷</span>
+                            <span class="status-pill checking"><span></span> Vérification…</span>
+                        </div>
+                        <h3>Surveillance continue</h3>
+                        <p class="status-detail">Contrôles planifiés par GitHub Actions</p>
+                        <p class="status-meta"><a id="monitor-report" hidden target="_blank" rel="noopener">Voir le dernier rapport ↗</a></p>
+                    </article>
+
+                    <article class="status-card" id="status-deployment">
+                        <div class="status-card-top">
+                            <span class="status-icon deploy-icon" aria-hidden="true">⇧</span>
+                            <span class="status-pill checking"><span></span> Vérification…</span>
+                        </div>
+                        <h3>Déploiement GitHub Pages</h3>
+                        <p class="status-detail">Dernière publication du site</p>
+                        <p class="status-meta"><a id="deployment-report" hidden target="_blank" rel="noopener">Voir le déploiement ↗</a></p>
+                    </article>
                 </div>
                 <p class="section-note">
                     Les contrôles vérifient que les pages et points d’accès répondent depuis votre navigateur.
                     Web3Forms masque son statut HTTP au navigateur ; ce contrôle vérifie seulement que son hôte répond.
-                    Ces vérifications ne remplacent pas un test d’envoi ni une surveillance en continu.
+                    Les contrôles continus (liens internes, DNS, certificat TLS et erreurs JavaScript) sont exécutés toutes les 30 minutes par GitHub Actions.
+                    Pour activer les alertes e-mail, ajoutez le secret <code>WEB3FORMS_ACCESS_KEY</code> dans
+                    <a href="https://github.com/remylingenieur1/SwissIT/settings/secrets/actions" target="_blank" rel="noopener">les secrets Actions du dépôt</a>.
                 </p>
             </section>
 

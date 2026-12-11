@@ -12,6 +12,7 @@
     ];
     const botpressConfigUrl = "https://vdk-viber-runtime-prod.bot.botpress.host/edge/bots/5758223f-2d2c-4355-9910-04717bbd2558/config";
     const web3formsUrl = "https://api.web3forms.com/submit";
+    const githubRunsUrl = "https://api.github.com/repos/remylingenieur1/SwissIT/actions/runs?per_page=100&exclude_pull_requests=true";
     const refreshButton = document.getElementById("refresh-checks");
     const checkedAt = document.getElementById("checked-at");
     const apiForm = document.getElementById("api-form");
@@ -41,23 +42,74 @@
 
     async function checkSite() {
         const results = await Promise.all(sitePages.map(async (page) => {
+            const startedAt = performance.now();
             try {
                 const response = await request(new URL(page, window.location.href), {
                     method: "HEAD",
                     cache: "no-store"
                 });
-                return response.ok;
+                return { ok: response.ok, duration: performance.now() - startedAt };
             } catch {
-                return false;
+                return { ok: false, duration: performance.now() - startedAt };
             }
         }));
-        const failures = results.filter((result) => !result).length;
+        const failures = results.filter((result) => !result.ok).length;
+        const averageTime = Math.round(results.reduce((total, result) => total + result.duration, 0) / results.length);
         if (failures === 0) {
-            setStatus("status-site", "online", "En ligne", `${sitePages.length} pages publiques accessibles`);
+            setStatus("status-site", "online", "En ligne", `${sitePages.length} pages · ${averageTime} ms en moyenne`);
         } else if (failures === sitePages.length) {
             setStatus("status-site", "offline", "Indisponible", "Impossible de joindre les pages du site");
         } else {
             setStatus("status-site", "warning", "À vérifier", `${failures} page(s) sur ${sitePages.length} injoignable(s)`);
+        }
+    }
+
+    function setWorkflowStatus(cardId, linkId, run) {
+        const link = document.getElementById(linkId);
+        if (!run) {
+            setStatus(cardId, "warning", "Aucune exécution", "Le workflow n’a pas encore été lancé");
+            link.hidden = true;
+            return;
+        }
+
+        link.href = run.html_url;
+        link.hidden = false;
+        const when = new Intl.DateTimeFormat("fr-CH", {
+            dateStyle: "medium",
+            timeStyle: "short"
+        }).format(new Date(run.run_started_at));
+
+        if (run.status !== "completed") {
+            setStatus(cardId, "warning", "En cours", `Démarré le ${when}`);
+        } else if (run.conclusion === "success") {
+            setStatus(cardId, "online", "Réussi", `Terminé le ${when}`);
+        } else {
+            setStatus(cardId, "offline", "Échec", `Terminé le ${when} · ${run.conclusion || "inconnu"}`);
+        }
+    }
+
+    async function checkGitHubActions() {
+        try {
+            const response = await request(githubRunsUrl, {
+                headers: {
+                    Accept: "application/vnd.github+json",
+                    "X-GitHub-Api-Version": "2022-11-28"
+                },
+                cache: "no-store"
+            });
+            if (!response.ok) {
+                throw new Error(`GitHub a répondu HTTP ${response.status}`);
+            }
+
+            const { workflow_runs: runs } = await response.json();
+            const monitorRun = runs.find((run) => run.path?.endsWith("/continuous-site-monitor.yml"));
+            const deploymentRun = runs.find((run) => run.path?.includes("pages-build-deployment"));
+            setWorkflowStatus("status-monitor", "monitor-report", monitorRun);
+            setWorkflowStatus("status-deployment", "deployment-report", deploymentRun);
+        } catch (error) {
+            const detail = error instanceof Error ? error.message : "API GitHub inaccessible";
+            setStatus("status-monitor", "warning", "Non vérifiable", detail);
+            setStatus("status-deployment", "warning", "Non vérifiable", detail);
         }
     }
 
@@ -95,7 +147,7 @@
         refreshButton.disabled = true;
         refreshButton.setAttribute("aria-busy", "true");
         checkedAt.textContent = "Vérification en cours…";
-        await Promise.all([checkSite(), checkWeb3Forms(), checkBotpress()]);
+        await Promise.all([checkSite(), checkWeb3Forms(), checkBotpress(), checkGitHubActions()]);
         checkedAt.textContent = `Dernier contrôle · ${new Intl.DateTimeFormat("fr-CH", {
             dateStyle: "medium",
             timeStyle: "short"
