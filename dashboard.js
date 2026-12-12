@@ -192,6 +192,8 @@
         document.getElementById("monitor-slowest-label").textContent = slowest.page;
         document.getElementById("monitor-median-latency").textContent =
             `${numberFormat.format(Math.round(median))} ms`;
+        renderPageLatencyChart(results);
+        renderPageStatusChart(results);
 
         for (const result of results) {
             const row = document.createElement("tr");
@@ -209,6 +211,91 @@
             durationCell.textContent = `${numberFormat.format(Math.round(result.duration))} ms`;
             row.append(pageCell, statusCell, httpCell, durationCell);
             pageCheckList.append(row);
+        }
+    }
+
+    function renderPageLatencyChart(results) {
+        const chart = document.getElementById("page-latency-chart");
+        chart.replaceChildren();
+        if (results.length === 0) {
+            const empty = document.createElement("p");
+            empty.className = "monitor-chart-empty";
+            empty.textContent = "Aucune mesure disponible.";
+            chart.append(empty);
+            return;
+        }
+
+        const maximum = Math.max(1, ...results.map((result) => result.duration));
+        const numberFormat = new Intl.NumberFormat("fr-CH");
+        for (const result of [...results].sort((left, right) => right.duration - left.duration)) {
+            const row = document.createElement("div");
+            const label = document.createElement("span");
+            const track = document.createElement("span");
+            const fill = document.createElement("span");
+            const value = document.createElement("span");
+            row.className = "monitor-chart-row";
+            label.className = "monitor-chart-row-label";
+            track.className = "monitor-chart-track";
+            fill.className = `monitor-chart-fill ${result.ok ? "success" : "failure"}`;
+            value.className = "monitor-chart-row-value";
+            label.textContent = result.page;
+            label.title = result.page;
+            fill.style.width = `${Math.max(2, (result.duration / maximum) * 100)}%`;
+            value.textContent = `${numberFormat.format(Math.round(result.duration))} ms`;
+            track.append(fill);
+            row.append(label, track, value);
+            chart.append(row);
+        }
+        chart.setAttribute(
+            "aria-label",
+            `Latence par page, de ${numberFormat.format(Math.round(Math.min(...results.map((result) => result.duration))))} à ${numberFormat.format(Math.round(maximum))} millisecondes.`
+        );
+    }
+
+    function renderPageStatusChart(results) {
+        const online = results.filter((result) => result.ok).length;
+        renderDonutChart(
+            "page-status-chart",
+            "page-status-legend",
+            "page-status-total",
+            `${online}/${results.length}`,
+            `Disponibilité des pages : ${online} en ligne et ${results.length - online} en échec.`,
+            [
+                { label: "En ligne", value: online, color: "var(--green)" },
+                { label: "Échec", value: results.length - online, color: "var(--red)" }
+            ]
+        );
+    }
+
+    function renderDonutChart(chartId, legendId, centerId, centerValue, description, series) {
+        const chart = document.getElementById(chartId);
+        const legend = document.getElementById(legendId);
+        const total = series.reduce((sum, item) => sum + item.value, 0);
+        let currentPercentage = 0;
+        const segments = series
+            .filter((item) => item.value > 0)
+            .map((item) => {
+                const start = currentPercentage;
+                currentPercentage += (item.value / total) * 100;
+                return `${item.color} ${start}% ${currentPercentage}%`;
+            });
+
+        chart.style.background = total
+            ? `conic-gradient(${segments.join(", ")})`
+            : "conic-gradient(var(--line) 0 100%)";
+        chart.setAttribute("aria-label", description);
+        document.getElementById(centerId).textContent = total ? centerValue : "—";
+        legend.replaceChildren();
+        for (const item of series) {
+            const entry = document.createElement("span");
+            const swatch = document.createElement("i");
+            const label = document.createElement("span");
+            entry.className = "monitor-chart-legend-entry";
+            swatch.className = "monitor-chart-swatch";
+            swatch.style.backgroundColor = item.color;
+            label.textContent = `${item.label} · ${item.value}`;
+            entry.append(swatch, label);
+            legend.append(entry);
         }
     }
 
@@ -311,6 +398,8 @@
         document.getElementById("deployment-success-rate").textContent = deploymentRate.rate;
         document.getElementById("deployment-success-detail").textContent =
             `${deploymentRate.count} déploiement(s) terminé(s)`;
+        renderMonitorOutcomeChart(monitorRuns);
+        renderDeploymentActivityChart(deploymentRuns);
         const latestMonitorRun = monitorRuns[0];
         const latestMonitorTimestamp = Date.parse(
             latestMonitorRun?.run_started_at || latestMonitorRun?.created_at || ""
@@ -336,6 +425,75 @@
         ).length;
         document.getElementById("deployment-week-count").textContent = String(deploymentsThisWeek);
         renderRunHistory(monitorRuns.slice(0, 14));
+    }
+
+    function renderMonitorOutcomeChart(runs) {
+        const completed = runs.filter((run) => run.status === "completed");
+        const successful = completed.filter((run) => run.conclusion === "success").length;
+        const unsuccessful = completed.length - successful;
+        const running = runs.length - completed.length;
+        const successRate = completed.length
+            ? `${Math.round((successful / completed.length) * 100)}%`
+            : "—";
+        renderDonutChart(
+            "monitor-outcome-chart",
+            "monitor-outcome-legend",
+            "monitor-outcome-rate",
+            successRate,
+            `Résultats des ${runs.length} dernières exécutions : ${successful} réussie(s), ${unsuccessful} non réussie(s), ${running} en cours.`,
+            [
+                { label: "Réussies", value: successful, color: "var(--green)" },
+                { label: "Non réussies", value: unsuccessful, color: "var(--red)" },
+                { label: "En cours", value: running, color: "var(--amber)" }
+            ]
+        );
+    }
+
+    function renderDeploymentActivityChart(runs) {
+        const chart = document.getElementById("deployment-activity-chart");
+        const bars = document.getElementById("deployment-activity-bars");
+        const labels = document.getElementById("deployment-activity-labels");
+        bars.replaceChildren();
+        labels.replaceChildren();
+
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const days = Array.from({ length: 7 }, (_, index) => {
+            const date = new Date(today);
+            date.setDate(today.getDate() - (6 - index));
+            return { date, count: 0 };
+        });
+        for (const run of runs) {
+            const startedAt = new Date(run.run_started_at || run.created_at);
+            const day = days.find(({ date }) =>
+                date.getFullYear() === startedAt.getFullYear() &&
+                date.getMonth() === startedAt.getMonth() &&
+                date.getDate() === startedAt.getDate()
+            );
+            if (day) {
+                day.count += 1;
+            }
+        }
+
+        const maximum = Math.max(1, ...days.map((day) => day.count));
+        const formatDate = new Intl.DateTimeFormat("fr-CH", { day: "numeric", month: "short" });
+        for (const day of days) {
+            const column = document.createElement("div");
+            const bar = document.createElement("span");
+            const label = document.createElement("span");
+            column.className = "monitor-day-column";
+            bar.className = "monitor-day-bar";
+            bar.style.height = `${Math.max(day.count ? 5 : 2, (day.count / maximum) * 100)}%`;
+            bar.title = `${formatDate.format(day.date)} · ${day.count} déploiement(s)`;
+            label.textContent = formatDate.format(day.date);
+            column.append(bar);
+            bars.append(column);
+            labels.append(label);
+        }
+        chart.setAttribute(
+            "aria-label",
+            `Déploiements par jour sur sept jours : ${days.map((day) => `${formatDate.format(day.date)}, ${day.count}`).join("; ")}.`
+        );
     }
 
     function formatAge(dateValue) {

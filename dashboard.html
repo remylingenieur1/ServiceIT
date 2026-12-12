@@ -295,6 +295,68 @@
                         </p>
                     </section>
                 </div>
+                <div class="monitoring-charts-grid">
+                    <section class="monitor-tool-panel" aria-labelledby="page-latency-chart-title">
+                        <div class="results-heading">
+                            <div>
+                                <h3 id="page-latency-chart-title">Latence par page</h3>
+                                <p>Temps de réponse mesuré depuis ce navigateur</p>
+                            </div>
+                        </div>
+                        <div class="monitor-chart-row-list" id="page-latency-chart" role="img" aria-label="Latence des pages du site">
+                            <p class="monitor-chart-empty">Mesures en cours…</p>
+                        </div>
+                    </section>
+
+                    <section class="monitor-tool-panel" aria-labelledby="page-status-chart-title">
+                        <div class="results-heading">
+                            <div>
+                                <h3 id="page-status-chart-title">Disponibilité des pages</h3>
+                                <p>Résultat du dernier contrôle navigateur</p>
+                            </div>
+                        </div>
+                        <div class="monitor-donut-layout">
+                            <div class="monitor-donut" id="page-status-chart" role="img" aria-label="Disponibilité des pages">
+                                <div class="monitor-donut-center" aria-hidden="true">
+                                    <strong id="page-status-total">—</strong>
+                                    <span>pages en ligne</span>
+                                </div>
+                            </div>
+                            <div class="monitor-chart-legend" id="page-status-legend"></div>
+                        </div>
+                    </section>
+
+                    <section class="monitor-tool-panel" aria-labelledby="monitor-outcome-chart-title">
+                        <div class="results-heading">
+                            <div>
+                                <h3 id="monitor-outcome-chart-title">Résultats du moniteur</h3>
+                                <p>30 dernières exécutions GitHub Actions</p>
+                            </div>
+                        </div>
+                        <div class="monitor-donut-layout">
+                            <div class="monitor-donut" id="monitor-outcome-chart" role="img" aria-label="Résultats des contrôles continus">
+                                <div class="monitor-donut-center" aria-hidden="true">
+                                    <strong id="monitor-outcome-rate">—</strong>
+                                    <span>réussite</span>
+                                </div>
+                            </div>
+                            <div class="monitor-chart-legend" id="monitor-outcome-legend"></div>
+                        </div>
+                    </section>
+
+                    <section class="monitor-tool-panel" aria-labelledby="deployment-activity-chart-title">
+                        <div class="results-heading">
+                            <div>
+                                <h3 id="deployment-activity-chart-title">Déploiements par jour</h3>
+                                <p>Sept derniers jours</p>
+                            </div>
+                        </div>
+                        <div class="monitor-days-chart" id="deployment-activity-chart" role="img" aria-label="Nombre de déploiements par jour sur sept jours">
+                            <div class="monitor-days-bars" id="deployment-activity-bars"></div>
+                            <div class="monitor-days-labels" id="deployment-activity-labels" aria-hidden="true"></div>
+                        </div>
+                    </section>
+                </div>
                 <details class="monitor-tool-panel integrity-suite">
                     <summary>
                         <span>
