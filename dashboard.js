@@ -275,7 +275,7 @@
                 .sort(latestFirst);
             const monitorRun = monitorRuns[0];
             const deploymentRun = deploymentRuns[0];
-            setWorkflowStatus("status-monitor", "monitor-report", monitorRun, 45);
+            setWorkflowStatus("status-monitor", "monitor-report", monitorRun, 25);
             setWorkflowStatus("status-deployment", "deployment-report", deploymentRun);
             renderWorkflowMetrics(monitorRuns, deploymentRuns);
         } catch (error) {
@@ -315,12 +315,12 @@
         const monitorAge = document.getElementById("monitor-last-run-age");
         const monitorAgeDetail = document.getElementById("monitor-last-run-detail");
         const monitorIsStale = Number.isFinite(latestMonitorTimestamp) &&
-            Date.now() - latestMonitorTimestamp > 45 * 60 * 1000;
+            Date.now() - latestMonitorTimestamp > 25 * 60 * 1000;
         monitorAge.textContent = formatAge(latestMonitorRun?.run_started_at || latestMonitorRun?.created_at);
         monitorAge.classList.toggle("metric-alert", monitorIsStale);
         monitorAgeDetail.textContent = monitorIsStale
-            ? "Retard · fréquence cible : 30 min"
-            : "Fréquence cible : toutes les 30 min";
+            ? "Retard · fréquence cible : 15 min"
+            : "Fréquence cible : toutes les 15 min";
         document.getElementById("monitor-average-duration").textContent =
             averageRunDuration(monitorRuns);
         document.getElementById("deployment-last-age").textContent =
