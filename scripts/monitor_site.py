@@ -46,6 +46,7 @@ HOSTS = (
 )
 SLOW_RESPONSE_MS = 5000
 TLS_WARNING_DAYS = 21
+PAGES_DEPLOYMENT_STALE_AFTER_MINUTES = 10
 USER_AGENT = "SwissIT-Monitor/1.0"
 
 results = []
@@ -229,7 +230,34 @@ def check_github_actions():
     if not pages_run:
         add_result("GitHub Pages deployment", "warning", "No Pages deployment run found")
     elif pages_run.get("status") != "completed":
-        add_result("GitHub Pages deployment", "warning", "Latest deployment is still running")
+        started_at = pages_run.get("run_started_at") or pages_run.get("created_at")
+        try:
+            started = datetime.fromisoformat(started_at.replace("Z", "+00:00"))
+            if started.tzinfo is None:
+                raise ValueError("Deployment start time has no timezone")
+        except (AttributeError, ValueError):
+            add_result(
+                "GitHub Pages deployment",
+                "warning",
+                "Latest deployment is running; start time is unavailable",
+            )
+        else:
+            elapsed_seconds = max(
+                0,
+                (datetime.now(timezone.utc) - started.astimezone(timezone.utc)).total_seconds(),
+            )
+            if elapsed_seconds >= PAGES_DEPLOYMENT_STALE_AFTER_MINUTES * 60:
+                add_result(
+                    "GitHub Pages deployment",
+                    "warning",
+                    f"Latest deployment is still running after {round(elapsed_seconds / 60)} min",
+                )
+            else:
+                add_result(
+                    "GitHub Pages deployment",
+                    "ok",
+                    f"Deployment in progress ({round(elapsed_seconds)} s)",
+                )
     elif pages_run.get("conclusion") == "success":
         add_result("GitHub Pages deployment", "ok", "Latest deployment succeeded")
     else:
