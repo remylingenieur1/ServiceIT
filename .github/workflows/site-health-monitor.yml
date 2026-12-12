@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - ".github/workflows/continuous-site-monitor.yml"
+      - ".github/workflows/site-health-monitor.yml"
       - "scripts/monitor_site.py"
       - "requirements-monitor.txt"
 

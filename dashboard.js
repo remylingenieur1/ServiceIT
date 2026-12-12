@@ -267,7 +267,7 @@
             const latestFirst = (left, right) =>
                 Date.parse(right.run_started_at || right.created_at) - Date.parse(left.run_started_at || left.created_at);
             const monitorRuns = runs
-                .filter((run) => run.path?.endsWith("/continuous-site-monitor.yml"))
+                .filter((run) => run.path?.endsWith("/site-health-monitor.yml"))
                 .sort(latestFirst)
                 .slice(0, 30);
             const deploymentRuns = runs
